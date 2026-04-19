@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>2026 Spring Trip · Budapest & Vienna</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#FAF8F3;--ink:#2C2416;--ink-light:#7A6E5F;--ink-faint:#C4B49A;
+  --blue:#2A4A7A;--green:#2A6B5A;--gold:#B8760A;--cherry:#D4849A;
+  --red:#C0392B;--border:rgba(44,36,22,0.1);
+  --card:#FFFFFE;
+}
+body{background:var(--paper);font-family:'Noto Sans TC',sans-serif;color:var(--ink);max-width:430px;margin:0 auto;min-height:100vh}
+
+/* ── HEADER ── */
+.hdr{background:var(--ink);padding:18px 16px 48px;position:relative;overflow:hidden}
+.hdr-cherry{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.hdr-title{font-family:'Lora',serif;font-size:24px;color:#F0E6D0;letter-spacing:.5px}
+.hdr-sub{font-family:'Lora',serif;font-style:italic;font-size:14px;color:var(--cherry);margin-top:3px}
+.hdr-dates{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.city-pill{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid;font-family:'Noto Sans TC',sans-serif;letter-spacing:.5px}
+.city-pill.bp{border-color:#7A9AC0;color:#B8CDE8}
+.city-pill.vi{border-color:#7AB0A0;color:#A8D4C4}
+.hdr-date-txt{font-size:11px;color:#8A7E6E}
+
+/* wave divider */
+.hdr::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:36px;background:var(--paper);clip-path:ellipse(55% 100% at 50% 100%)}
+
+/* ── NAV ── */
+.nav{display:flex;background:var(--ink);position:sticky;top:0;z-index:200;border-top:1px solid rgba(255,255,255,.07)}
+.ntab{flex:1;padding:10px 2px;text-align:center;font-size:11px;color:#7A6E5F;cursor:pointer;border:none;background:none;letter-spacing:.5px;font-family:'Noto Sans TC',sans-serif;transition:all .2s}
+.ntab.active{color:#EAD9BE;border-bottom:2px solid var(--cherry)}
+
+/* ── PAGES ── */
+.page{display:none;padding:16px 14px 40px}
+.page.active{display:block}
+
+/* ── SECTION HEADER ── */
+.sec-h{font-family:'Lora',serif;font-size:17px;color:var(--ink);margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-h::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:9px;overflow:hidden;box-shadow:0 1px 3px rgba(44,36,22,.05)}
+
+/* ── SIGHT CARD (with illustration) ── */
+.sight-card{cursor:pointer;transition:transform .15s}
+.sight-card:active{transform:scale(.99)}
+.sight-illus{width:100%;height:120px;display:block;background:#F0EBE0}
+.sight-body{padding:10px 12px 11px}
+.sight-name{font-family:'Lora',serif;font-size:14px;color:var(--ink);margin-bottom:2px}
+.sight-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.tag{font-size:10px;padding:1px 7px;border-radius:10px;letter-spacing:.3px}
+.tag-h{background:#EBE5F6;color:#3C3489;border:none}
+.tag-f{background:#E3F2E8;color:#1A5A28;border:none}
+.tag-s{background:#FEF0E0;color:#8A4A00;border:none}
+.sight-desc{font-size:11px;color:var(--ink-light);line-height:1.65}
+.map-lnk{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--blue);margin-top:6px;text-decoration:none}
+
+/* ── FOOD CARD ── */
+.food-card{padding:11px 13px}
+.food-header{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.food-icon{width:36px;height:36px;flex-shrink:0}
+.food-name{font-family:'Lora',serif;font-size:13px;color:var(--ink)}
+.food-note{font-size:10px;color:var(--ink-faint);margin-top:1px}
+.menu-item{display:flex;flex-direction:column;padding:5px 0;border-bottom:1px solid var(--border)}
+.menu-item:last-child{border:none}
+.menu-zh{font-size:12px;color:var(--ink)}
+.menu-langs{font-size:10px;color:var(--ink-faint);margin-top:1px;line-height:1.5}
+
+/* ── DAY SELECTOR ── */
+.day-sel{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.day-sel::-webkit-scrollbar{display:none}
+.dbtn{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:7px;padding:6px 9px;cursor:pointer;text-align:center;min-width:50px;transition:all .15s}
+.dbtn .dd{font-size:13px;font-weight:600;display:block;color:var(--ink);font-family:'Noto Sans TC',sans-serif}
+.dbtn .dc{font-size:9px;color:var(--ink-faint);display:block;margin-top:1px}
+.dbtn.active{background:var(--ink);border-color:var(--ink)}
+.dbtn.active .dd,.dbtn.active .dc{color:#EAD9BE}
+
+/* ── DAY OVERVIEW CARD ── */
+.day-ov{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:7px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .15s;box-shadow:0 1px 3px rgba(44,36,22,.04)}
+.day-ov:active{transform:translateX(3px)}
+.day-ov-thumb{width:44px;height:44px;flex-shrink:0;border-radius:6px;overflow:hidden;background:#EEE8DF}
+.day-ov-thumb svg{width:44px;height:44px}
+.day-ov-body{flex:1;min-width:0}
+.day-ov-label{font-family:'Lora',serif;font-size:13px;color:var(--gold);margin-bottom:2px}
+.day-ov-text{font-size:11px;color:var(--ink-light);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-ov-arr{font-size:18px;color:var(--ink-faint);flex-shrink:0}
+
+/* ── NOTE BOX ── */
+.notebox{background:#FFFBF0;border-left:3px solid var(--gold);border-radius:0 7px 7px 0;padding:9px 11px;margin-bottom:11px;font-size:11px;color:var(--ink-light);line-height:1.7}
+.notebox strong{font-size:12px;color:var(--ink);display:block;margin-bottom:2px;font-family:'Lora',serif}
+
+/* ── SECTION LABEL ── */
+.sec-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-faint);margin:14px 0 7px;padding-left:2px}
+
+/* ── EC142 CONNECTOR ── */
+.ec-box{background:#EEF3FF;border-radius:7px;padding:8px 12px;margin:6px 0 8px;font-size:12px;color:var(--blue);text-align:center;border:1px dashed rgba(42,74,122,.25);display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ── FLIGHT BOX ── */
+.fl-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px}
+.fl-seg{padding:8px 0;border-bottom:1px dashed var(--border)}
+.fl-seg:first-child{padding-top:0}
+.fl-seg:last-child{border:none;padding-bottom:0}
+.fl-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px}
+.fl-row{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
+.fl-arr{color:var(--ink-faint);font-size:16px}
+.fl-note{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+/* ── TRANSPORT BOX ── */
+.tb{background:#EEF3FF;border:1.5px solid rgba(42,74,122,.2);border-radius:8px;padding:12px;margin-bottom:11px}
+.tb-primary{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tb-badge{background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:4px}
+.tb-time{font-size:17px;font-weight:600;color:var(--blue)}
+.tb-price{font-size:12px;color:var(--ink-light)}
+.tb-detail{font-size:11px;color:var(--ink-light);line-height:1.6;margin-bottom:7px}
+.tb-alt{border-top:1px dashed rgba(42,74,122,.2);padding-top:8px}
+.tb-alt-row{font-size:11px;color:var(--ink-light);margin-bottom:4px;display:flex;gap:6px;align-items:baseline}
+.tb-alt-label{font-size:10px;letter-spacing:.5px;color:var(--blue);flex-shrink:0}
+
+/* ── WEATHER ── */
+.wcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px}
+.wcard-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.wcard-city{font-family:'Lora',serif;font-size:16px}
+.wbtn{font-size:11px;background:none;border:1px solid var(--border);border-radius:5px;padding:3px 9px;cursor:pointer;color:var(--ink-light)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.wstat{text-align:center}
+.wval{font-size:26px;font-weight:300;color:var(--ink)}
+.wlbl{font-size:10px;color:var(--ink-faint);margin-top:1px}
+.wrow{display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--border);font-size:11px}
+.wrow span:first-child{color:var(--ink-light)}
+.wrow span:last-child{font-size:13px;font-weight:500;color:var(--ink)}
+
+/* ── BUDGET ── */
+.btotal{background:var(--ink);border-radius:8px;padding:18px;margin-bottom:14px;text-align:center}
+.bval{font-family:'Lora',serif;font-size:36px;color:#EAD9BE}
+.blbl{font-size:11px;color:#7A6E5F;margin-top:3px;letter-spacing:.5px}
+.form-row{display:flex;gap:6px;margin-bottom:7px}
+.fi{border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--ink);background:var(--card);font-family:'Noto Sans TC',sans-serif}
+.fs{border:1px solid var(--border);border-radius:6px;padding:8px 8px;font-size:11px;color:var(--ink);background:var(--card);font-family:'Noto Sans TC',sans-serif}
+.add-btn{background:var(--ink);color:#EAD9BE;border:none;border-radius:7px;padding:10px;font-size:13px;cursor:pointer;width:100%;letter-spacing:.5px}
+.exp-item{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:5px}
+.exp-name{font-size:12px;color:var(--ink);flex:1}
+.exp-meta{font-size:10px;color:var(--ink-faint)}
+.exp-amt{font-size:15px;font-weight:600;color:var(--gold)}
+.exp-del{background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:16px;padding:0 4px}
+.cat-bar{margin-bottom:8px}
+.cat-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;color:var(--ink-light)}
+.cat-track{height:4px;background:var(--border);border-radius:2px}
+.cat-fill{height:4px;background:var(--gold);border-radius:2px;transition:width .3s}
+
+/* ── SHOP ── */
+.shop-sec{margin-bottom:18px}
+.shop-h{font-family:'Lora',serif;font-size:15px;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.shop-item{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}
+.schk{width:15px;height:15px;border:1.5px solid var(--ink-faint);border-radius:3px;cursor:pointer;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .15s}
+.schk.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.slbl{font-size:12px;color:var(--ink);flex:1;line-height:1.5}
+.slbl.done{text-decoration:line-through;color:var(--ink-faint)}
+.snote{font-size:10px;color:var(--ink-faint);display:block}
+.add-shop-row{display:flex;gap:6px;margin-top:10px}
+.add-shop-inp{flex:1;border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:12px;color:var(--ink);background:var(--card)}
+.add-shop-btn{background:var(--ink);color:#EAD9BE;border:none;border-radius:6px;padding:7px 13px;font-size:12px;cursor:pointer}
+
+/* must-eat grid */
+.must-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.must-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px}
+.must-city{font-family:'Lora',serif;font-size:13px;margin-bottom:7px}
+.must-item{display:flex;gap:5px;padding:4px 0;border-bottom:1px dashed var(--border);font-size:10px;line-height:1.5}
+.must-item:last-child{border:none}
+.must-n{font-size:12px;color:var(--red);font-weight:600;flex-shrink:0;width:14px}
+.must-zh{font-size:11px;color:var(--ink)}
+.must-loc{font-size:10px;color:var(--ink-faint)}
+
+/* map box */
+.map-box{background:#E8E3D8;border:1px solid var(--border);border-radius:8px;height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin-bottom:14px;position:relative;overflow:hidden}
+.map-box::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(44,36,22,.02) 14px,rgba(44,36,22,.02) 15px)}
+.map-btn{background:var(--ink);color:#EAD9BE;border:none;padding:7px 16px;border-radius:5px;font-size:12px;cursor:pointer;z-index:1;letter-spacing:.5px}
+.map-cities{display:flex;align-items:flex-end;gap:28px;z-index:1}
+.mcity{text-align:center}
+.mcity-name{font-family:'Lora',serif;font-size:15px;font-weight:600}
+.mcity-dot{width:9px;height:9px;border-radius:50%;margin:5px auto 0}
+.mconn{font-size:11px;color:var(--ink-light);padding-bottom:5px}
+
+/* hotel list */
+.hotel-list{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:2px 12px;margin-bottom:12px}
+.hotel-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border)}
+.hotel-row:last-child{border:none}
+.hotel-dates{font-size:12px;color:var(--ink-faint)}
+.hotel-name{font-size:12px;color:var(--ink);font-weight:500;text-align:right;max-width:60%}
+
+/* big refresh btn */
+.big-btn{width:100%;background:var(--ink);color:#EAD9BE;border:none;border-radius:7px;padding:11px;font-size:13px;cursor:pointer;letter-spacing:.5px;margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="hdr">
+  <svg class="hdr-cherry" viewBox="0 0 430 100" preserveAspectRatio="xMidYMid slice">
+    <!-- scattered cherry blossoms -->
+    <g opacity=".18" fill="#E8A0B0">
+      <ellipse cx="40" cy="20" rx="8" ry="5" transform="rotate(-30 40 20)"/>
+      <ellipse cx="48" cy="16" rx="8" ry="5" transform="rotate(10 48 16)"/>
+      <ellipse cx="32" cy="14" rx="8" ry="5" transform="rotate(-70 32 14)"/>
+      <ellipse cx="44" cy="10" rx="8" ry="5" transform="rotate(50 44 10)"/>
+      <ellipse cx="38" cy="24" rx="8" ry="5" transform="rotate(130 38 24)"/>
+      <circle cx="40" cy="17" r="3"/>
+
+      <ellipse cx="380" cy="25" rx="8" ry="5" transform="rotate(20 380 25)"/>
+      <ellipse cx="388" cy="20" rx="8" ry="5" transform="rotate(60 388 20)"/>
+      <ellipse cx="372" cy="18" rx="8" ry="5" transform="rotate(-40 372 18)"/>
+      <ellipse cx="384" cy="14" rx="8" ry="5" transform="rotate(-80 384 14)"/>
+      <ellipse cx="376" cy="29" rx="8" ry="5" transform="rotate(110 376 29)"/>
+      <circle cx="381" cy="21" r="3"/>
+
+      <ellipse cx="200" cy="8" rx="6" ry="4" transform="rotate(15 200 8)"/>
+      <ellipse cx="207" cy="4" rx="6" ry="4" transform="rotate(55 207 4)"/>
+      <ellipse cx="193" cy="4" rx="6" ry="4" transform="rotate(-35 193 4)"/>
+      <ellipse cx="203" cy="0" rx="6" ry="4" transform="rotate(-75 203 0)"/>
+      <circle cx="200" cy="5" r="2.5"/>
+    </g>
+  </svg>
+  <div class="hdr-title">2026 Spring Trip 🌸</div>
+  <div class="hdr-sub">Hungary + Austria · 4/23 – 5/1</div>
+  <div class="hdr-dates">
+    <span class="city-pill bp">Budapest</span>
+    <span class="hdr-date-txt">4/23→4/28</span>
+    <span class="city-pill vi">Vienna</span>
+    <span class="hdr-date-txt">4/28→5/1</span>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="ntab active" onclick="showPage('overview',this)">總覽</button>
+  <button class="ntab" onclick="showPage('daily',this)">每日</button>
+  <button class="ntab" onclick="showPage('weather',this)">天氣</button>
+  <button class="ntab" onclick="showPage('budget',this)">記帳</button>
+  <button class="ntab" onclick="showPage('shop',this)">購物</button>
+</div>
+
+<!-- ══════════════ OVERVIEW ══════════════ -->
+<div id="page-overview" class="page active">
+
+  <div class="sec-h">✈ 航班資訊</div>
+  <div class="fl-box">
+    <div class="fl-seg">
+      <div class="fl-label">去程 · 台北 → 維也納</div>
+      <div class="fl-row"><span>4/22 (三) 23:55 TPE T1</span><span class="fl-arr">→</span><span>4/23 07:00 VIE T3</span></div>
+      <div class="fl-note">CI163 · 中華航空</div>
+    </div>
+    <div class="fl-seg">
+      <div class="fl-label">轉機 · 維也納 → 布達佩斯</div>
+      <div class="fl-row"><span>4/23 09:50 VIE T3</span><span class="fl-arr">→</span><span>10:35 BUD 2A</span></div>
+      <div class="fl-note">OS631 · 奧地利航空</div>
+    </div>
+    <div class="fl-seg">
+      <div class="fl-label">回程 · 維也納 → 台北</div>
+      <div class="fl-row"><span>5/1 (五) 11:25 VIE 1A</span><span class="fl-arr">→</span><span>5/2 05:30 TPE T1</span></div>
+      <div class="fl-note">CI164 · 中華航空</div>
+    </div>
+  </div>
+
+  <div class="sec-h">🚂 5/1 Wien Hbf → 機場</div>
+  <div class="tb">
+    <div style="font-size:10px;letter-spacing:1px;color:var(--blue);margin-bottom:6px;">✦ 首選班次（已確認）</div>
+    <div class="tb-primary">
+      <span class="tb-badge">IC 541</span>
+      <span class="tb-time">08:13 → 08:27</span>
+      <span class="tb-price">14 min · €15.60</span>
+    </div>
+    <div class="tb-detail">Wien Hbf · Platform 9C-E → Vienna Airport<br>建議 07:45 到車站，提早上月台候車</div>
+    <div class="tb-alt">
+      <div class="tb-alt-row"><span class="tb-alt-label">替代 A</span><span>S2+S7 · 08:15→08:41 · 26min · €9.90（Wien Rennweg 換車）</span></div>
+      <div class="tb-alt-row"><span class="tb-alt-label">替代 B</span><span>RJ 655 · 08:42→08:57 · 15min · €15.60 · Platform 10A-B</span></div>
+    </div>
+  </div>
+
+  <div class="sec-h">🗺 地圖</div>
+  <div class="map-box" onclick="window.open('https://www.google.com/maps/dir/Budapest,+Hungary/Vienna,+Austria','_blank')">
+    <div class="map-cities">
+      <div class="mcity"><div class="mcity-name" style="color:var(--blue)">Budapest</div><div class="mcity-dot" style="background:var(--blue)"></div></div>
+      <div class="mconn">~ 2.5 hr by train ~</div>
+      <div class="mcity"><div class="mcity-name" style="color:var(--green)">Vienna</div><div class="mcity-dot" style="background:var(--green)"></div></div>
+    </div>
+    <button class="map-btn">在 Google Maps 開啟 ↗</button>
+  </div>
+
+  <div class="sec-h">🍽 MUST-EAT 清單</div>
+  <div class="must-grid">
+    <div class="must-box">
+      <div class="must-city" style="color:var(--blue)">🇭🇺 Hungary</div>
+      <div class="must-item"><span class="must-n">①</span><div><div class="must-zh">燉牛肉湯</div><div class="must-loc">Gulyás</div></div></div>
+      <div class="must-item"><span class="must-n">②</span><div><div class="must-zh">燉肉</div><div class="must-loc">Pörkölt</div></div></div>
+      <div class="must-item"><span class="must-n">③</span><div><div class="must-zh">漁夫湯</div><div class="must-loc">Halászlé</div></div></div>
+      <div class="must-item"><span class="must-n">④</span><div><div class="must-zh">炸餅</div><div class="must-loc">Lángos</div></div></div>
+      <div class="must-item"><span class="must-n">⑤</span><div><div class="must-zh">煙囪捲</div><div class="must-loc">Kürtőskalács</div></div></div>
+    </div>
+    <div class="must-box">
+      <div class="must-city" style="color:var(--green)">🇦🇹 Austria</div>
+      <div class="must-item"><span class="must-n">①</span><div><div class="must-zh">起司香腸</div><div class="must-loc">Käsekrainer</div></div></div>
+      <div class="must-item"><span class="must-n">②</span><div><div class="must-zh">皇帝煎餅</div><div class="must-loc">Kaiserschmarrn</div></div></div>
+      <div class="must-item"><span class="must-n">③</span><div><div class="must-zh">炸排漢堡</div><div class="must-loc">Wiener Schnitzel Burger</div></div></div>
+    </div>
+  </div>
+
+  <div class="sec-h">🏨 住宿</div>
+  <div class="hotel-list">
+    <div class="hotel-row"><span class="hotel-dates">4/23 – 4/26</span><span class="hotel-name" style="color:var(--blue)">Rumbastic NEW Apartment</span></div>
+    <div class="hotel-row"><span class="hotel-dates">4/26 – 4/28</span><span class="hotel-name" style="color:var(--blue)">Baross Hotel（含早餐）</span></div>
+    <div class="hotel-row"><span class="hotel-dates">4/28 – 5/1</span><span class="hotel-name" style="color:var(--green)">myNext Hotel（含早餐）</span></div>
+  </div>
+
+  <div class="sec-h">📅 行程速覽</div>
+  <div id="overviewDays"></div>
+</div>
+
+<!-- ══════════════ DAILY ══════════════ -->
+<div id="page-daily" class="page">
+  <div class="day-sel" id="daySelector"></div>
+  <div id="dailyContent"></div>
+</div>
+
+<!-- ══════════════ WEATHER ══════════════ -->
+<div id="page-weather" class="page">
+  <div class="sec-h">☁ 即時天氣</div>
+  <div style="font-size:11px;color:var(--ink-faint);text-align:center;margin-bottom:12px;letter-spacing:.3px">4月底旅遊期間 · 日間約 14–18°C</div>
+  <div class="wcard">
+    <div class="wcard-hdr">
+      <div class="wcard-city" style="color:var(--blue)">🇭🇺 Budapest</div>
+      <button class="wbtn" onclick="fetchW('bp')">更新</button>
+    </div>
+    <div class="wgrid">
+      <div class="wstat"><div class="wval" id="bp-temp">—</div><div class="wlbl">溫度 °C</div></div>
+      <div class="wstat"><div class="wval" id="bp-rain">—</div><div class="wlbl">降雨機率</div></div>
+    </div>
+    <div class="wrow"><span>日出</span><span id="bp-sunrise">—</span></div>
+    <div class="wrow"><span>日落</span><span id="bp-sunset">—</span></div>
+    <div class="wrow"><span>體感溫度</span><span id="bp-feel">—</span></div>
+  </div>
+  <div class="wcard">
+    <div class="wcard-hdr">
+      <div class="wcard-city" style="color:var(--green)">🇦🇹 Vienna</div>
+      <button class="wbtn" onclick="fetchW('vi')">更新</button>
+    </div>
+    <div class="wgrid">
+      <div class="wstat"><div class="wval" id="vi-temp">—</div><div class="wlbl">溫度 °C</div></div>
+      <div class="wstat"><div class="wval" id="vi-rain">—</div><div class="wlbl">降雨機率</div></div>
+    </div>
+    <div class="wrow"><span>日出</span><span id="vi-sunrise">—</span></div>
+    <div class="wrow"><span>日落</span><span id="vi-sunset">—</span></div>
+    <div class="wrow"><span>體感溫度</span><span id="vi-feel">—</span></div>
+  </div>
+  <div class="notebox"><strong>☂ 天氣小提醒</strong>4月底早晚偏涼（8–12°C），日間舒適。隨身帶折疊傘，偶有短暫陣雨。蓋勒特山頂風大，多帶一層外套。Day5 手繪筆記有畫雨傘提醒！</div>
+  <button class="big-btn" onclick="fetchAllW()">更新兩城天氣 ↺</button>
+</div>
+
+<!-- ══════════════ BUDGET ══════════════ -->
+<div id="page-budget" class="page">
+  <div class="btotal">
+    <div class="bval">€ <span id="totalAmt">0.00</span></div>
+    <div class="blbl">旅途總支出（換算歐元）</div>
+  </div>
+  <div class="card" style="padding:12px">
+    <div style="font-size:13px;color:var(--ink);margin-bottom:9px;font-family:'Lora',serif">新增支出</div>
+    <div class="form-row">
+      <input class="fi" id="expName" placeholder="項目名稱" style="flex:2">
+      <input class="fi" id="expAmt" placeholder="金額" type="number" style="flex:1">
+    </div>
+    <div class="form-row">
+      <select class="fs" id="expCat"><option>餐飲</option><option>景點</option><option>交通</option><option>購物</option><option>住宿</option><option>其他</option></select>
+      <select class="fs" id="expCity"><option>Budapest</option><option>Vienna</option><option>其他</option></select>
+      <select class="fs" id="expCur"><option value="EUR">€ EUR</option><option value="HUF">Ft HUF</option><option value="TWD">NT$</option></select>
+    </div>
+    <button class="add-btn" onclick="addExp()">＋ 加入記帳</button>
+  </div>
+  <div id="expList"></div>
+  <div id="catBreak"></div>
+</div>
+
+<!-- ══════════════ SHOP ══════════════ -->
+<div id="page-shop" class="page">
+  <div class="notebox"><strong>✦ 採買時機</strong>Budapest：4/25 蓋勒特山後超市採購 · Day5 回程 SPAR 補貨。Vienna：4/30 Belvedere 後 Wien Hbf / Wien Mitte 最後採買。</div>
+  <div id="shopContent"></div>
+  <div style="margin-top:14px">
+    <div style="font-size:12px;color:var(--ink);margin-bottom:7px;font-weight:500">＋ 自訂加入清單</div>
+    <div class="add-shop-row">
+      <input class="add-shop-inp" id="newItem" placeholder="想買的東西...">
+      <select class="fs" id="newCity" style="font-size:11px"><option>Budapest</option><option>Vienna</option><option>兩城</option></select>
+      <button class="add-shop-btn" onclick="addShop()">加入</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// HAND-DRAWN SVG ILLUSTRATIONS (inline)
+// Each returns an SVG string for a landmark
+// Sketchy style: imperfect strokes, pencil-like
+// ═══════════════════════════════════════════
+const ILLUS = {
+  parliament: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#EEE8DF">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <!-- water -->
+      <path d="M0 82 Q25 79 50 82 Q75 85 100 82 Q125 79 150 82 Q175 85 200 82" stroke="#8AAABF" stroke-width="1.2" opacity=".5"/>
+      <path d="M0 86 Q30 83 60 86 Q90 89 120 86 Q150 83 180 86 Q195 88 200 87" stroke="#8AAABF" stroke-width=".8" opacity=".4"/>
+      <!-- main building base -->
+      <rect x="18" y="55" width="164" height="27" rx="1" stroke-width="1.4" fill="#F5EFE5"/>
+      <!-- left wing -->
+      <rect x="18" y="60" width="42" height="22" rx="1" stroke-width="1.2" fill="#F0E9DC"/>
+      <!-- right wing -->
+      <rect x="140" y="60" width="42" height="22" rx="1" stroke-width="1.2" fill="#F0E9DC"/>
+      <!-- center dome -->
+      <path d="M82 55 Q82 30 100 24 Q118 30 118 55" stroke-width="1.6" fill="#EDE4D5"/>
+      <!-- dome lantern -->
+      <rect x="95" y="12" width="10" height="13" rx="2" stroke-width="1.2" fill="#EDE4D5"/>
+      <line x1="100" y1="6" x2="100" y2="12" stroke-width="1.2"/>
+      <!-- cross on top -->
+      <line x1="97" y1="8" x2="103" y2="8" stroke-width="1"/>
+      <!-- side turrets -->
+      <rect x="22" y="48" width="10" height="12" rx="1" stroke-width="1.1" fill="#EDE4D5"/>
+      <path d="M22 48 Q27 42 32 48" stroke-width="1.1" fill="#EDE4D5"/>
+      <rect x="168" y="48" width="10" height="12" rx="1" stroke-width="1.1" fill="#EDE4D5"/>
+      <path d="M168 48 Q173 42 178 48" stroke-width="1.1" fill="#EDE4D5"/>
+      <!-- windows row -->
+      <rect x="25" y="64" width="5" height="7" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="33" y="64" width="5" height="7" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="41" y="64" width="5" height="7" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="145" y="64" width="5" height="7" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="153" y="64" width="5" height="7" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="161" y="64" width="5" height="7" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <!-- center arch windows -->
+      <path d="M86 70 Q86 63 93 63 Q100 63 100 70" stroke-width=".9" fill="#C8D8E8" opacity=".7"/>
+      <path d="M100 70 Q100 63 107 63 Q114 63 114 70" stroke-width=".9" fill="#C8D8E8" opacity=".7"/>
+      <!-- arches along base -->
+      <path d="M50 82 Q53 76 56 82" stroke-width=".8" opacity=".5"/>
+      <path d="M58 82 Q61 76 64 82" stroke-width=".8" opacity=".5"/>
+      <path d="M66 82 Q69 76 72 82" stroke-width=".8" opacity=".5"/>
+      <path d="M120 82 Q123 76 126 82" stroke-width=".8" opacity=".5"/>
+      <path d="M128 82 Q131 76 134 82" stroke-width=".8" opacity=".5"/>
+      <path d="M136 82 Q139 76 142 82" stroke-width=".8" opacity=".5"/>
+      <!-- sketch wobble lines -->
+      <path d="M18 55 Q100 53 182 55" stroke-width=".5" opacity=".3"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#8A7A6A" font-family="sans-serif" letter-spacing=".5">Hungarian Parliament Building</text>
+  </svg>`,
+
+  fishermans: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#E8EDF5">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <!-- sky gradient suggestion -->
+      <rect x="0" y="0" width="200" height="100" fill="#E8EDF5"/>
+      <!-- distant city silhouette -->
+      <path d="M0 72 L15 72 L15 65 L25 65 L25 68 L35 68 L35 58 L45 58 L45 62 L55 62 L55 55 L65 55 L65 60 L200 60 L200 72Z" fill="#D0D8E4" stroke="none" opacity=".5"/>
+      <!-- danube water -->
+      <path d="M0 78 Q50 74 100 78 Q150 82 200 78" stroke="#8AAABF" stroke-width="1.2" opacity=".6"/>
+      <!-- main wall -->
+      <path d="M20 72 L20 45 Q20 42 23 42 L177 42 Q180 42 180 45 L180 72" stroke-width="1.5" fill="#F5F0E8"/>
+      <!-- crenellations top -->
+      <path d="M20 42 L26 42 L26 38 L32 38 L32 42 L38 42 L38 38 L44 38 L44 42 L50 42 L50 38 L56 38 L56 42 L62 42 L62 38 L68 38 L68 42" stroke-width="1.2" fill="#F5F0E8"/>
+      <path d="M132 42 L132 38 L138 38 L138 42 L144 42 L144 38 L150 38 L150 42 L156 42 L156 38 L162 38 L162 42 L168 42 L168 38 L174 38 L174 42 L180 42" stroke-width="1.2" fill="#F5F0E8"/>
+      <!-- center turret tall -->
+      <rect x="87" y="20" width="26" height="52" rx="1" stroke-width="1.4" fill="#EDE8DF"/>
+      <!-- center spire -->
+      <path d="M87 20 Q100 8 113 20" stroke-width="1.4" fill="#E8E2D8"/>
+      <line x1="100" y1="5" x2="100" y2="20" stroke-width="1.2"/>
+      <!-- left side turret -->
+      <rect x="50" y="30" width="18" height="42" rx="1" stroke-width="1.2" fill="#EDE8DF"/>
+      <path d="M50 30 Q59 20 68 30" stroke-width="1.2" fill="#E8E2D8"/>
+      <!-- right side turret -->
+      <rect x="132" y="30" width="18" height="42" rx="1" stroke-width="1.2" fill="#EDE8DF"/>
+      <path d="M132 30 Q141 20 150 30" stroke-width="1.2" fill="#E8E2D8"/>
+      <!-- arched windows -->
+      <path d="M92 55 Q92 45 100 45 Q108 45 108 55" stroke-width="1" fill="#C8D0DC" opacity=".8"/>
+      <path d="M54 50 Q54 43 59 43 Q64 43 64 50" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <path d="M136 50 Q136 43 141 43 Q146 43 146 50" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <!-- balustrade -->
+      <path d="M20 72 L180 72" stroke-width="1.2"/>
+      <path d="M20 68 L180 68" stroke-width=".7" opacity=".4"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#6A7A8A" font-family="sans-serif" letter-spacing=".5">Fisherman's Bastion</text>
+  </svg>`,
+
+  chainbridge: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#DDE8F0">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <!-- sky -->
+      <rect x="0" y="0" width="200" height="100" fill="#DDE8F0"/>
+      <!-- water -->
+      <path d="M0 82 Q50 78 100 82 Q150 86 200 82" stroke="#6A9AB8" stroke-width="1.5" opacity=".6"/>
+      <path d="M0 87 Q60 84 100 87 Q140 90 200 87" stroke="#6A9AB8" stroke-width="1" opacity=".4"/>
+      <!-- bridge deck -->
+      <path d="M0 70 L200 70" stroke-width="2.5" stroke="#6A5A48"/>
+      <path d="M0 73 L200 73" stroke-width="1.2" stroke="#7A6A58"/>
+      <!-- left tower -->
+      <rect x="40" y="40" width="18" height="32" rx="1" stroke-width="1.4" fill="#E8E0D2"/>
+      <path d="M40 40 Q49 28 58 40" stroke-width="1.4" fill="#DDD4C4"/>
+      <path d="M48 24 L50 28 L52 24" stroke-width="1.2" fill="#DDD4C4"/>
+      <line x1="50" y1="18" x2="50" y2="24" stroke-width="1.2"/>
+      <!-- right tower -->
+      <rect x="142" y="40" width="18" height="32" rx="1" stroke-width="1.4" fill="#E8E0D2"/>
+      <path d="M142 40 Q151 28 160 40" stroke-width="1.4" fill="#DDD4C4"/>
+      <path d="M148 24 L150 28 L152 24" stroke-width="1.2" fill="#DDD4C4"/>
+      <line x1="150" y1="18" x2="150" y2="24" stroke-width="1.2"/>
+      <!-- main cables -->
+      <path d="M50 28 Q75 65 100 68 Q125 65 150 28" stroke-width="1.6" stroke="#5A5048" opacity=".8"/>
+      <!-- hanger wires -->
+      <line x1="70" y1="52" x2="70" y2="70" stroke-width=".8" opacity=".5"/>
+      <line x1="80" y1="46" x2="80" y2="70" stroke-width=".8" opacity=".5"/>
+      <line x1="90" y1="43" x2="90" y2="70" stroke-width=".8" opacity=".5"/>
+      <line x1="100" y1="42" x2="100" y2="70" stroke-width=".8" opacity=".5"/>
+      <line x1="110" y1="43" x2="110" y2="70" stroke-width=".8" opacity=".5"/>
+      <line x1="120" y1="46" x2="120" y2="70" stroke-width=".8" opacity=".5"/>
+      <line x1="130" y1="52" x2="130" y2="70" stroke-width=".8" opacity=".5"/>
+      <!-- arch in towers -->
+      <path d="M44 65 Q49 58 54 65" stroke-width=".9" fill="#C8C0B0" opacity=".6"/>
+      <path d="M146 65 Q151 58 156 65" stroke-width=".9" fill="#C8C0B0" opacity=".6"/>
+      <!-- lion decorations (simple) -->
+      <circle cx="38" cy="73" r="3" stroke-width=".8" fill="#D4C8B0"/>
+      <circle cx="162" cy="73" r="3" stroke-width=".8" fill="#D4C8B0"/>
+      <!-- reflection -->
+      <path d="M50 82 Q75 85 100 83 Q125 81 150 82" stroke="#6A9AB8" stroke-width=".8" opacity=".3"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#5A6A7A" font-family="sans-serif" letter-spacing=".5">Chain Bridge · Budapest</text>
+  </svg>`,
+
+  matthias: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#EAE6F0">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#EAE6F0"/>
+      <!-- main body -->
+      <rect x="55" y="50" width="90" height="36" rx="1" stroke-width="1.4" fill="#F0EBE0"/>
+      <!-- left chapel -->
+      <rect x="30" y="58" width="30" height="28" rx="1" stroke-width="1.2" fill="#EDE6D8"/>
+      <!-- right chapel -->
+      <rect x="140" y="58" width="30" height="28" rx="1" stroke-width="1.2" fill="#EDE6D8"/>
+      <!-- center tall tower -->
+      <rect x="82" y="18" width="36" height="68" rx="1" stroke-width="1.5" fill="#E8E0D0"/>
+      <!-- tower octagonal top -->
+      <path d="M82 18 Q100 5 118 18" stroke-width="1.5" fill="#E0D8C8"/>
+      <!-- tower spire -->
+      <path d="M93 5 L100 -4 L107 5" stroke-width="1.3" fill="#D8D0C0"/>
+      <line x1="100" y1="-4" x2="100" y2="-10" stroke-width="1.2"/>
+      <!-- left tower smaller -->
+      <rect x="35" y="38" width="18" height="22" rx="1" stroke-width="1.2" fill="#EDE6D8"/>
+      <path d="M35 38 Q44 26 53 38" stroke-width="1.2" fill="#E5DDD0"/>
+      <line x1="44" y1="22" x2="44" y2="26" stroke-width="1.1"/>
+      <!-- right tower smaller -->
+      <rect x="147" y="38" width="18" height="22" rx="1" stroke-width="1.2" fill="#EDE6D8"/>
+      <path d="M147 38 Q156 26 165 38" stroke-width="1.2" fill="#E5DDD0"/>
+      <line x1="156" y1="22" x2="156" y2="26" stroke-width="1.1"/>
+      <!-- mosaic roof pattern suggestion -->
+      <path d="M82 18 L118 18" stroke-width=".8" stroke="#8A7A5A" opacity=".4" stroke-dasharray="3,2"/>
+      <path d="M82 25 L118 25" stroke-width=".8" stroke="#8A7A5A" opacity=".4" stroke-dasharray="3,2"/>
+      <!-- rose window -->
+      <circle cx="100" cy="40" r="8" stroke-width="1" fill="#C8B8D8" opacity=".6"/>
+      <circle cx="100" cy="40" r="4" stroke-width=".8" fill="#D8C8E8" opacity=".5"/>
+      <line x1="92" y1="40" x2="108" y2="40" stroke-width=".7" opacity=".5"/>
+      <line x1="100" y1="32" x2="100" y2="48" stroke-width=".7" opacity=".5"/>
+      <!-- arched doors -->
+      <path d="M88 86 Q88 75 100 75 Q112 75 112 86" stroke-width="1.1" fill="#C8B8A0" opacity=".7"/>
+      <!-- arch windows on sides -->
+      <path d="M62 68 Q62 60 68 60 Q74 60 74 68" stroke-width=".9" fill="#C8D0DC" opacity=".6"/>
+      <path d="M126 68 Q126 60 132 60 Q138 60 138 68" stroke-width=".9" fill="#C8D0DC" opacity=".6"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#6A6080" font-family="sans-serif" letter-spacing=".5">Matthias Church · Budapest</text>
+  </svg>`,
+
+  gellerhill: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#E0EAF8">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#E0EAF8"/>
+      <!-- sunset sky wash -->
+      <path d="M0 0 L200 0 L200 60 Q100 40 0 60Z" fill="#F5E8D5" opacity=".4"/>
+      <!-- hill -->
+      <path d="M0 90 Q40 45 80 40 Q120 35 160 48 Q180 55 200 65 L200 100 L0 100Z" fill="#C8D4B8" stroke="none"/>
+      <path d="M0 90 Q40 45 80 40 Q120 35 160 48 Q180 55 200 65" stroke-width="1.5" stroke="#6A8050"/>
+      <!-- citadel fortress top -->
+      <rect x="70" y="28" width="60" height="18" rx="1" stroke-width="1.4" fill="#E8E0D0"/>
+      <!-- crenellations -->
+      <path d="M70 28 L76 28 L76 23 L82 23 L82 28 L88 28 L88 23 L94 23 L94 28 L100 28 L100 23 L106 23 L106 28 L112 28 L112 23 L118 23 L118 28 L124 28 L124 23 L130 23 L130 28" stroke-width="1.2" fill="#E8E0D0"/>
+      <!-- statue of liberty suggestion -->
+      <line x1="100" y1="8" x2="100" y2="23" stroke-width="1.3"/>
+      <circle cx="100" cy="6" r="3" stroke-width="1" fill="#E0D8C8"/>
+      <!-- arm with torch -->
+      <path d="M100 10 Q108 8 112 5" stroke-width="1.2"/>
+      <line x1="112" y1="3" x2="112" y2="7" stroke-width="1.1"/>
+      <!-- palm leaves on torch suggestion -->
+      <path d="M110 3 Q112 0 114 3" stroke-width="1" fill="#D4C8A0" opacity=".8"/>
+      <!-- danube below -->
+      <path d="M0 82 Q50 78 100 82 Q150 86 200 80" stroke="#6A9AB8" stroke-width="1.3" opacity=".6"/>
+      <!-- city lights dots -->
+      <circle cx="20" cy="75" r="1" fill="#F0C850" opacity=".6"/>
+      <circle cx="35" cy="70" r="1" fill="#F0C850" opacity=".5"/>
+      <circle cx="170" cy="72" r="1" fill="#F0C850" opacity=".6"/>
+      <circle cx="182" cy="68" r="1" fill="#F0C850" opacity=".5"/>
+      <!-- trees on hill -->
+      <path d="M50 62 Q50 52 55 50 Q60 52 60 62" stroke-width="1" fill="#9AB888" opacity=".7"/>
+      <path d="M155 58 Q155 48 160 46 Q165 48 165 58" stroke-width="1" fill="#9AB888" opacity=".7"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#5A7080" font-family="sans-serif" letter-spacing=".5">Gellért Hill &amp; Citadel</text>
+  </svg>`,
+
+  heroessquare: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#EDE8E0">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#EDE8E0"/>
+      <!-- sky -->
+      <path d="M0 0 L200 0 L200 65 L0 65Z" fill="#DDE8F5" opacity=".5"/>
+      <!-- left colonnade arc -->
+      <path d="M10 75 Q10 50 35 48 L85 48 L85 75" stroke-width="1.3" fill="#EDE5D5"/>
+      <!-- right colonnade arc -->
+      <path d="M115 75 Q115 48 165 48 L190 48 L190 75" stroke-width="1.3" fill="#EDE5D5"/>
+      <!-- colonnade columns left -->
+      <line x1="18" y1="48" x2="18" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="28" y1="48" x2="28" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="38" y1="48" x2="38" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="48" y1="48" x2="48" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="58" y1="48" x2="58" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="68" y1="48" x2="68" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="78" y1="48" x2="78" y2="75" stroke-width="1.1" opacity=".5"/>
+      <!-- right columns -->
+      <line x1="122" y1="48" x2="122" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="132" y1="48" x2="132" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="142" y1="48" x2="142" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="152" y1="48" x2="152" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="162" y1="48" x2="162" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="172" y1="48" x2="172" y2="75" stroke-width="1.1" opacity=".5"/>
+      <line x1="182" y1="48" x2="182" y2="75" stroke-width="1.1" opacity=".5"/>
+      <!-- center pillar / millennium monument -->
+      <rect x="92" y="15" width="16" height="65" rx="1" stroke-width="1.5" fill="#E8E0CC"/>
+      <!-- angel on top -->
+      <circle cx="100" cy="10" r="5" stroke-width="1.2" fill="#E0D8C4"/>
+      <!-- wings suggestion -->
+      <path d="M95 10 Q88 6 85 10" stroke-width="1" opacity=".6"/>
+      <path d="M105 10 Q112 6 115 10" stroke-width="1" opacity=".6"/>
+      <!-- archangel arm with cross raised -->
+      <line x1="100" y1="5" x2="100" y2="-2" stroke-width="1.1"/>
+      <line x1="97" y1="2" x2="103" y2="2" stroke-width="1"/>
+      <!-- figures on pillar base suggestion -->
+      <rect x="93" y="60" width="14" height="20" rx=".5" stroke-width=".8" fill="#DDD5C0" opacity=".5"/>
+      <!-- base step -->
+      <rect x="86" y="75" width="28" height="7" rx=".5" stroke-width="1.2" fill="#E0D8C8"/>
+      <!-- ground paving -->
+      <path d="M0 82 L200 82" stroke-width=".8" opacity=".3"/>
+      <path d="M0 86 L200 86" stroke-width=".5" opacity=".2" stroke-dasharray="5,5"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#6A6050" font-family="sans-serif" letter-spacing=".5">Heroes' Square · Budapest</text>
+  </svg>`,
+
+  budacastle: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#E5EAF5">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#E5EAF5"/>
+      <!-- sunset wash -->
+      <path d="M0 50 Q100 30 200 50 L200 100 L0 100Z" fill="#F5E8D5" opacity=".3"/>
+      <!-- hill -->
+      <path d="M0 88 Q60 60 100 58 Q140 56 200 70 L200 100 L0 100Z" fill="#B8C8A0" stroke="none"/>
+      <path d="M0 88 Q60 60 100 58 Q140 56 200 70" stroke="#6A8050" stroke-width="1.2"/>
+      <!-- main palace body -->
+      <rect x="35" y="42" width="130" height="40" rx="1" stroke-width="1.5" fill="#E8E0CC"/>
+      <!-- large central dome -->
+      <path d="M80 42 Q80 18 100 12 Q120 18 120 42" stroke-width="1.6" fill="#DDD4C0"/>
+      <!-- dome lantern -->
+      <rect x="95" y="6" width="10" height="10" rx="2" stroke-width="1.2" fill="#DDD4C0"/>
+      <line x1="100" y1="2" x2="100" y2="6" stroke-width="1.2"/>
+      <line x1="97" y1="4" x2="103" y2="4" stroke-width=".9"/>
+      <!-- flanking towers -->
+      <rect x="35" y="30" width="22" height="52" rx="1" stroke-width="1.3" fill="#E5DDD0"/>
+      <path d="M35 30 Q46 18 57 30" stroke-width="1.3" fill="#DDD4C0"/>
+      <rect x="143" y="30" width="22" height="52" rx="1" stroke-width="1.3" fill="#E5DDD0"/>
+      <path d="M143 30 Q154 18 165 30" stroke-width="1.3" fill="#DDD4C0"/>
+      <!-- windows palace -->
+      <rect x="50" y="55" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="62" y="55" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="74" y="55" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="131" y="55" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="143" y="55" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="155" y="55" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <!-- grand arch door -->
+      <path d="M90 82 Q90 70 100 70 Q110 70 110 82" stroke-width="1.1" fill="#C0B8A0" opacity=".7"/>
+      <!-- cherry blossom hint (it's spring!) -->
+      <circle cx="22" cy="50" r="4" fill="#E8A0B0" opacity=".4" stroke="none"/>
+      <circle cx="17" cy="47" r="3" fill="#E8A0B0" opacity=".35" stroke="none"/>
+      <circle cx="26" cy="46" r="3" fill="#E8A0B0" opacity=".35" stroke="none"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#5A6070" font-family="sans-serif" letter-spacing=".5">Buda Castle · Budapest</text>
+  </svg>`,
+
+  szentendre: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#EAF0E8">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#EAF0E8"/>
+      <!-- hills behind -->
+      <path d="M0 55 Q40 38 80 42 Q120 46 160 35 Q180 30 200 38 L200 100 L0 100Z" fill="#B8CCA8" stroke="none" opacity=".5"/>
+      <!-- church center -->
+      <rect x="82" y="40" width="36" height="46" rx="1" stroke-width="1.4" fill="#F0EAD8"/>
+      <!-- church tower -->
+      <rect x="90" y="18" width="20" height="30" rx="1" stroke-width="1.3" fill="#E8E0CC"/>
+      <!-- baroque onion dome -->
+      <path d="M90 18 Q100 4 110 18" stroke-width="1.4" fill="#E0C8A0"/>
+      <path d="M94 10 Q100 3 106 10 Q103 6 100 4 Q97 6 94 10Z" fill="#D8B888" stroke="none"/>
+      <line x1="100" y1="0" x2="100" y2="4" stroke-width="1.1"/>
+      <line x1="97" y1="2" x2="103" y2="2" stroke-width=".9"/>
+      <!-- colourful houses left -->
+      <rect x="10" y="55" width="28" height="31" rx="1" stroke-width="1.2" fill="#F5D0A0"/>
+      <path d="M8 55 L24 44 L42 55" stroke-width="1.2" fill="#E8A878"/>
+      <rect x="40" y="58" width="24" height="28" rx="1" stroke-width="1.2" fill="#C8E0C0"/>
+      <path d="M38 58 L52 47 L66 58" stroke-width="1.2" fill="#A8C898"/>
+      <!-- colourful houses right -->
+      <rect x="120" y="58" width="26" height="28" rx="1" stroke-width="1.2" fill="#F0C0C0"/>
+      <path d="M118 58 L133 46 L148 58" stroke-width="1.2" fill="#E0A0A0"/>
+      <rect x="148" y="55" width="28" height="31" rx="1" stroke-width="1.2" fill="#C8D0F0"/>
+      <path d="M146 55 L162 43 L178 55" stroke-width="1.2" fill="#A8B0D8"/>
+      <!-- windows houses -->
+      <rect x="18" y="64" width="6" height="8" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="28" y="64" width="6" height="8" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="46" y="67" width="6" height="7" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="128" y="67" width="6" height="7" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="156" y="64" width="6" height="8" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <rect x="166" y="64" width="6" height="8" rx=".5" stroke-width=".8" fill="#C8D8E8" opacity=".7"/>
+      <!-- cobblestone path suggestion -->
+      <path d="M0 88 Q50 86 100 88 Q150 90 200 87" stroke="#A09080" stroke-width=".8" opacity=".4"/>
+      <!-- danube glimpse -->
+      <path d="M0 92 Q30 90 60 92" stroke="#7AAABB" stroke-width="1.2" opacity=".5"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#5A7050" font-family="sans-serif" letter-spacing=".5">Szentendre · Danube Bend</text>
+  </svg>`,
+
+  karlskirche: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#EAE8F5">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#EAE8F5"/>
+      <!-- evening sky -->
+      <path d="M0 0 L200 0 L200 70 Q100 55 0 70Z" fill="#F8DFC0" opacity=".35"/>
+      <!-- main colonnade portico -->
+      <rect x="65" y="55" width="70" height="32" rx="1" stroke-width="1.3" fill="#EDE8DC"/>
+      <!-- portico pediment -->
+      <path d="M63 55 L100 42 L137 55" stroke-width="1.3" fill="#E8E2D5"/>
+      <!-- portico columns -->
+      <line x1="75" y1="55" x2="75" y2="87" stroke-width="1.2"/>
+      <line x1="85" y1="55" x2="85" y2="87" stroke-width="1.2"/>
+      <line x1="95" y1="55" x2="95" y2="87" stroke-width="1.2"/>
+      <line x1="105" y1="55" x2="105" y2="87" stroke-width="1.2"/>
+      <line x1="115" y1="55" x2="115" y2="87" stroke-width="1.2"/>
+      <line x1="125" y1="55" x2="125" y2="87" stroke-width="1.2"/>
+      <!-- main dome -->
+      <path d="M75 55 Q75 20 100 12 Q125 20 125 55" stroke-width="1.6" fill="#E5E0D5"/>
+      <!-- dome lantern -->
+      <rect x="94" y="7" width="12" height="10" rx="2" stroke-width="1.2" fill="#E0D8CC"/>
+      <line x1="100" y1="2" x2="100" y2="7" stroke-width="1.2"/>
+      <line x1="96" y1="4" x2="104" y2="4" stroke-width=".9"/>
+      <!-- spiral columns (Trajan columns) LEFT -->
+      <rect x="28" y="38" width="14" height="50" rx="2" stroke-width="1.3" fill="#DDD5C8"/>
+      <!-- spiral detail -->
+      <path d="M28 42 Q35 44 42 42" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M28 48 Q35 46 42 48" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M28 54 Q35 56 42 54" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M28 60 Q35 58 42 60" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M28 66 Q35 68 42 66" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M28 72 Q35 70 42 72" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <!-- column capital left -->
+      <path d="M26 38 Q35 32 44 38" stroke-width="1.2" fill="#D8D0C4"/>
+      <!-- spiral columns RIGHT -->
+      <rect x="158" y="38" width="14" height="50" rx="2" stroke-width="1.3" fill="#DDD5C8"/>
+      <path d="M158 42 Q165 44 172 42" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M158 48 Q165 46 172 48" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M158 54 Q165 56 172 54" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M158 60 Q165 58 172 60" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M158 66 Q165 68 172 66" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M158 72 Q165 70 172 72" stroke-width=".7" stroke="#8A7A6A" opacity=".5"/>
+      <path d="M156 38 Q165 32 174 38" stroke-width="1.2" fill="#D8D0C4"/>
+      <!-- ground reflection (pond in front) -->
+      <path d="M55 90 Q100 87 145 90" stroke="#9AAAC0" stroke-width=".8" opacity=".4"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#6A6080" font-family="sans-serif" letter-spacing=".5">Karlskirche · Vienna</text>
+  </svg>`,
+
+  schonbrunn: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#E8F0E0">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#E8F0E0"/>
+      <!-- sky -->
+      <path d="M0 0 L200 0 L200 55 L0 55Z" fill="#D5E8F5" opacity=".5"/>
+      <!-- Gloriette on hill top (background) -->
+      <path d="M60 25 Q100 18 140 25 L140 32 Q100 26 60 32Z" fill="#E0D8C8" stroke-width="1" stroke="#7A6A5A"/>
+      <line x1="65" y1="25" x2="65" y2="32" stroke-width=".9" opacity=".5"/>
+      <line x1="75" y1="24" x2="75" y2="31" stroke-width=".9" opacity=".5"/>
+      <line x1="85" y1="23" x2="85" y2="30" stroke-width=".9" opacity=".5"/>
+      <line x1="100" y1="22" x2="100" y2="29" stroke-width=".9" opacity=".5"/>
+      <line x1="115" y1="23" x2="115" y2="30" stroke-width=".9" opacity=".5"/>
+      <line x1="125" y1="24" x2="125" y2="31" stroke-width=".9" opacity=".5"/>
+      <line x1="135" y1="25" x2="135" y2="32" stroke-width=".9" opacity=".5"/>
+      <!-- hill slope -->
+      <path d="M20 55 Q60 35 100 32 Q140 29 180 42 L180 55Z" fill="#C0D0A8" stroke="none"/>
+      <path d="M20 55 Q60 35 100 32 Q140 29 180 42" stroke="#7A9060" stroke-width="1"/>
+      <!-- main palace -->
+      <rect x="20" y="52" width="160" height="35" rx="1" stroke-width="1.5" fill="#F5E8C0"/>
+      <!-- center pavilion slightly taller -->
+      <rect x="75" y="45" width="50" height="42" rx="1" stroke-width="1.4" fill="#F0E0B0"/>
+      <!-- roof suggestion -->
+      <path d="M18 52 L200 52" stroke-width=".8" opacity=".3"/>
+      <!-- dormer windows on roof -->
+      <path d="M45 52 Q45 46 50 46 Q55 46 55 52" stroke-width=".9" fill="#E8D8A0" opacity=".7"/>
+      <path d="M65 52 Q65 46 70 46 Q75 46 75 52" stroke-width=".9" fill="#E8D8A0" opacity=".7"/>
+      <path d="M125 52 Q125 46 130 46 Q135 46 135 52" stroke-width=".9" fill="#E8D8A0" opacity=".7"/>
+      <path d="M145 52 Q145 46 150 46 Q155 46 155 52" stroke-width=".9" fill="#E8D8A0" opacity=".7"/>
+      <!-- windows main floor -->
+      <rect x="28" y="60" width="8" height="12" rx=".5" stroke-width=".9" fill="#C8D8E8" opacity=".7"/>
+      <rect x="40" y="60" width="8" height="12" rx=".5" stroke-width=".9" fill="#C8D8E8" opacity=".7"/>
+      <rect x="52" y="60" width="8" height="12" rx=".5" stroke-width=".9" fill="#C8D8E8" opacity=".7"/>
+      <rect x="64" y="60" width="8" height="12" rx=".5" stroke-width=".9" fill="#C8D8E8" opacity=".7"/>
+      <!-- center arch entrance -->
+      <path d="M88 87 Q88 72 100 72 Q112 72 112 87" stroke-width="1.2" fill="#C0B090" opacity=".7"/>
+      <!-- fountain in foreground -->
+      <ellipse cx="100" cy="93" rx="20" ry="5" stroke-width="1" fill="#C0D8E8" opacity=".5"/>
+      <path d="M100 88 Q100 82 100 80" stroke-width="1.2" stroke="#8AAAC0"/>
+      <path d="M100 80 Q95 76 90 79" stroke-width=".9" stroke="#8AAAC0" opacity=".6"/>
+      <path d="M100 80 Q105 76 110 79" stroke-width=".9" stroke="#8AAAC0" opacity=".6"/>
+      <!-- formal garden beds -->
+      <rect x="0" y="88" width="42" height="12" rx="1" fill="#B0C898" stroke="#8AA078" stroke-width=".7" opacity=".6"/>
+      <rect x="158" y="88" width="42" height="12" rx="1" fill="#B0C898" stroke="#8AA078" stroke-width=".7" opacity=".6"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#5A7040" font-family="sans-serif" letter-spacing=".5">Schönbrunn Palace &amp; Gardens</text>
+  </svg>`,
+
+  hofburg: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#EAE8E0">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#EAE8E0"/>
+      <!-- main wing left -->
+      <rect x="8" y="45" width="75" height="42" rx="1" stroke-width="1.3" fill="#EDE8DC"/>
+      <!-- main wing right -->
+      <rect x="117" y="45" width="75" height="42" rx="1" stroke-width="1.3" fill="#EDE8DC"/>
+      <!-- center triumphal arch connecting -->
+      <rect x="78" y="35" width="44" height="52" rx="1" stroke-width="1.5" fill="#E8E2D5"/>
+      <!-- arch -->
+      <path d="M83 87 Q83 65 100 65 Q117 65 117 87" stroke-width="1.3" fill="#D8D0C0" opacity=".8"/>
+      <!-- dome on center -->
+      <path d="M82 35 Q82 15 100 10 Q118 15 118 35" stroke-width="1.5" fill="#E0D8C8"/>
+      <rect x="94" y="5" width="12" height="9" rx="2" stroke-width="1.2" fill="#D8D0C0"/>
+      <line x1="100" y1="1" x2="100" y2="5" stroke-width="1.2"/>
+      <!-- clock on arch facade -->
+      <circle cx="100" cy="50" r="6" stroke-width="1" fill="#F0E8D8" opacity=".8"/>
+      <line x1="100" y1="50" x2="100" y2="46" stroke-width=".8"/>
+      <line x1="100" y1="50" x2="103" y2="52" stroke-width=".8"/>
+      <!-- windows in wings -->
+      <rect x="14" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="25" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="36" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="47" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="58" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="69" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="124" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="135" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="146" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="157" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="168" y="56" width="7" height="10" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <!-- equestrian statue suggestion -->
+      <circle cx="100" cy="91" r="4" fill="#B0A890" stroke="#7A6A58" stroke-width=".8"/>
+      <path d="M97 91 Q100 86 103 91" fill="#A09880" stroke="#7A6A58" stroke-width=".7"/>
+      <!-- cobblestone plaza -->
+      <path d="M0 90 L200 90" stroke="#A09080" stroke-width=".5" opacity=".3"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#6A6050" font-family="sans-serif" letter-spacing=".5">Hofburg Imperial Palace</text>
+  </svg>`,
+
+  votivkirche: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#1A1A2E">
+    <g fill="none" stroke="#A0A8C0" stroke-linecap="round" stroke-linejoin="round">
+      <!-- night sky -->
+      <rect x="0" y="0" width="200" height="100" fill="#1A1A2E"/>
+      <!-- stars -->
+      <circle cx="20" cy="10" r=".8" fill="#E0E8F8" opacity=".7"/>
+      <circle cx="40" cy="5" r=".8" fill="#E0E8F8" opacity=".5"/>
+      <circle cx="170" cy="8" r=".8" fill="#E0E8F8" opacity=".6"/>
+      <circle cx="185" cy="15" r=".8" fill="#E0E8F8" opacity=".4"/>
+      <circle cx="155" cy="4" r=".5" fill="#E0E8F8" opacity=".5"/>
+      <!-- stained glass glow from inside (colorful) -->
+      <ellipse cx="100" cy="58" rx="22" ry="28" fill="#4A3060" opacity=".3"/>
+      <rect x="84" y="48" width="32" height="35" rx="2" fill="#3A2850" opacity=".4"/>
+      <!-- main facade -->
+      <rect x="55" y="30" width="90" height="57" rx="1" stroke-width="1.3" stroke="#8A90B0"/>
+      <!-- left spire -->
+      <rect x="55" y="10" width="24" height="22" rx="1" stroke-width="1.2" stroke="#9AA0C0"/>
+      <path d="M55 10 Q67 -4 79 10" stroke-width="1.3" fill="#2A2A40" stroke="#9AA0C0"/>
+      <line x1="67" y1="-4" x2="67" y2="-10" stroke-width="1.1" stroke="#B0B8D0"/>
+      <line x1="64" y1="-7" x2="70" y2="-7" stroke-width=".9" stroke="#B0B8D0"/>
+      <!-- right spire -->
+      <rect x="121" y="10" width="24" height="22" rx="1" stroke-width="1.2" stroke="#9AA0C0"/>
+      <path d="M121 10 Q133 -4 145 10" stroke-width="1.3" fill="#2A2A40" stroke="#9AA0C0"/>
+      <line x1="133" y1="-4" x2="133" y2="-10" stroke-width="1.1" stroke="#B0B8D0"/>
+      <line x1="130" y1="-7" x2="136" y2="-7" stroke-width=".9" stroke="#B0B8D0"/>
+      <!-- rose window glowing COLORFUL -->
+      <circle cx="100" cy="48" r="12" fill="#2A1A40" stroke="#8070A0" stroke-width="1"/>
+      <circle cx="100" cy="48" r="8" fill="none" stroke="#9080B0" stroke-width=".8"/>
+      <!-- stained glass petal colors -->
+      <path d="M100 36 Q104 42 100 48 Q96 42 100 36" fill="#8050B0" opacity=".7"/>
+      <path d="M112 48 Q106 52 100 48 Q106 44 112 48" fill="#4080C0" opacity=".7"/>
+      <path d="M100 60 Q96 54 100 48 Q104 54 100 60" fill="#50A070" opacity=".7"/>
+      <path d="M88 48 Q94 44 100 48 Q94 52 88 48" fill="#C05050" opacity=".7"/>
+      <!-- diagonal petals -->
+      <path d="M108 40 Q106 46 100 48 Q102 42 108 40" fill="#C08030" opacity=".6"/>
+      <path d="M108 56 Q102 54 100 48 Q106 50 108 56" fill="#50C0A0" opacity=".6"/>
+      <path d="M92 56 Q94 50 100 48 Q98 54 92 56" fill="#A050A0" opacity=".6"/>
+      <path d="M92 40 Q98 42 100 48 Q94 46 92 40" fill="#C0A030" opacity=".6"/>
+      <!-- center dot -->
+      <circle cx="100" cy="48" r="2.5" fill="#F0E8D0" opacity=".8"/>
+      <!-- light glow from windows -->
+      <rect x="82" y="60" width="8" height="18" rx="1" fill="#D0A820" opacity=".25"/>
+      <rect x="93" y="60" width="8" height="18" rx="1" fill="#C090D0" opacity=".2"/>
+      <rect x="104" y="60" width="8" height="18" rx="1" fill="#80B0E0" opacity=".2"/>
+      <rect x="115" y="60" width="8" height="18" rx="1" fill="#C0D090" opacity=".2"/>
+      <!-- ∞ light installation hint -->
+      <path d="M80 90 Q85 86 90 90 Q95 94 100 90 Q105 86 110 90 Q115 94 120 90" stroke="#C0A8E0" stroke-width="1.2" opacity=".7"/>
+      <!-- ground glow -->
+      <ellipse cx="100" cy="90" rx="40" ry="6" fill="#4A3060" opacity=".3"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#9090C0" font-family="sans-serif" letter-spacing=".5">Votivkirche · Infinity of Light ∞</text>
+  </svg>`,
+
+  hundertwasser: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#E0EAD8">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#E0EAD8"/>
+      <!-- wavy ground -->
+      <path d="M0 85 Q25 82 50 85 Q75 88 100 85 Q125 82 150 85 Q175 88 200 85 L200 100 L0 100Z" fill="#B8C8A0" stroke="none"/>
+      <!-- main building - irregular, colorful -->
+      <!-- left section yellow-ish -->
+      <path d="M15 85 L15 45 Q15 42 18 40 L65 38 L68 85Z" fill="#E8D070" stroke="#5A4A3A" stroke-width="1.3"/>
+      <!-- center section teal -->
+      <path d="M60 85 L58 35 Q58 32 62 30 L108 28 L110 85Z" fill="#70B8A0" stroke="#5A4A3A" stroke-width="1.3"/>
+      <!-- right section terracotta -->
+      <path d="M105 85 L103 40 Q103 37 107 35 L160 35 L162 85Z" fill="#D08860" stroke="#5A4A3A" stroke-width="1.3"/>
+      <!-- far right cream -->
+      <path d="M155 85 L157 42 Q157 40 160 38 L190 38 L190 85Z" fill="#E8D8B0" stroke="#5A4A3A" stroke-width="1.3"/>
+      <!-- onion domes on roof -->
+      <path d="M28 38 Q28 26 35 22 Q42 26 42 38" fill="#C04040" stroke="#5A4A3A" stroke-width="1.2"/>
+      <circle cx="35" cy="20" r="3" fill="#D05050" stroke="#5A4A3A" stroke-width=".9"/>
+      <path d="M78 30 Q78 20 84 16 Q90 20 90 30" fill="#4080C0" stroke="#5A4A3A" stroke-width="1.2"/>
+      <circle cx="84" cy="14" r="3" fill="#5090D0" stroke="#5A4A3A" stroke-width=".9"/>
+      <path d="M118 32 Q118 24 124 20 Q130 24 130 32" fill="#50A070" stroke="#5A4A3A" stroke-width="1.2"/>
+      <circle cx="124" cy="18" r="3" fill="#60B080" stroke="#5A4A3A" stroke-width=".9"/>
+      <!-- irregular windows - no straight lines! -->
+      <path d="M22 52 Q22 46 27 46 Q32 46 32 52 Q32 56 27 56 Q22 56 22 52Z" fill="#C8D8E8" stroke="#5A4A3A" stroke-width=".9" opacity=".8"/>
+      <path d="M36 55 Q35 50 40 49 Q46 49 46 54 Q46 58 41 58 Q36 58 36 55Z" fill="#D8C8B0" stroke="#5A4A3A" stroke-width=".9" opacity=".8"/>
+      <path d="M65 52 Q64 46 70 45 Q76 45 76 51 Q76 57 70 57 Q65 57 65 52Z" fill="#C8D8E8" stroke="#5A4A3A" stroke-width=".9" opacity=".8"/>
+      <path d="M82 58 Q81 52 87 51 Q93 51 93 57 Q93 62 87 62 Q82 62 82 58Z" fill="#E8D8A8" stroke="#5A4A3A" stroke-width=".9" opacity=".8"/>
+      <path d="M110 55 Q109 49 115 48 Q121 48 121 54 Q121 59 115 59 Q110 59 110 55Z" fill="#C8D8E8" stroke="#5A4A3A" stroke-width=".9" opacity=".8"/>
+      <path d="M130 50 Q129 44 135 43 Q141 43 141 49 Q141 54 135 54 Q130 54 130 50Z" fill="#E0C8A8" stroke="#5A4A3A" stroke-width=".9" opacity=".8"/>
+      <path d="M160 52 Q159 46 165 45 Q171 45 171 51 Q171 57 165 57 Q160 57 160 52Z" fill="#C8D8E8" stroke="#5A4A3A" stroke-width=".9" opacity=".8"/>
+      <path d="M175 58 Q174 52 180 51 Q186 51 186 57 Q186 62 180 62 Q175 62 175 58Z" fill="#D8E8C8" stroke="#5A4A3A" stroke-width=".9" opacity=".8"/>
+      <!-- trees growing FROM building -->
+      <path d="M50 40 Q48 30 50 22" stroke="#4A6A30" stroke-width="1.3" fill="none"/>
+      <circle cx="50" cy="18" r="7" fill="#7AAA50" stroke="#4A6A30" stroke-width=".9" opacity=".9"/>
+      <path d="M105 36 Q103 28 105 20" stroke="#4A6A30" stroke-width="1.3" fill="none"/>
+      <circle cx="105" cy="16" r="6" fill="#8AB860" stroke="#4A6A30" stroke-width=".9" opacity=".9"/>
+      <path d="M162 38 Q160 30 162 22" stroke="#4A6A30" stroke-width="1.3" fill="none"/>
+      <circle cx="162" cy="18" r="6" fill="#7AAA50" stroke="#4A6A30" stroke-width=".9" opacity=".9"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#3A5A28" font-family="sans-serif" letter-spacing=".5">Hundertwasserhaus · Vienna</text>
+  </svg>`,
+
+  belvedere: `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;display:block;background:#E0EAE5">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="200" height="100" fill="#E0EAE5"/>
+      <!-- sky -->
+      <path d="M0 0 L200 0 L200 55 L0 55Z" fill="#D0DFF0" opacity=".5"/>
+      <!-- formal garden (geometric parterre) -->
+      <rect x="0" y="75" width="200" height="25" fill="#B8CCA8" stroke="none"/>
+      <!-- garden beds geometric -->
+      <rect x="10" y="78" width="35" height="15" rx="1" fill="#90B878" stroke="#6A8858" stroke-width=".8" opacity=".7"/>
+      <rect x="50" y="78" width="35" height="15" rx="1" fill="#A0C888" stroke="#6A8858" stroke-width=".8" opacity=".7"/>
+      <rect x="90" y="76" width="20" height="12" rx="50%" fill="#C8D8B0" stroke="#7A9A60" stroke-width=".8" opacity=".8"/>
+      <!-- center fountain -->
+      <ellipse cx="100" cy="82" rx="8" ry="4" stroke-width=".9" fill="#A0B8C8" opacity=".6"/>
+      <rect x="115" y="78" width="35" height="15" rx="1" fill="#90B878" stroke="#6A8858" stroke-width=".8" opacity=".7"/>
+      <rect x="155" y="78" width="35" height="15" rx="1" fill="#A0C888" stroke="#6A8858" stroke-width=".8" opacity=".7"/>
+      <!-- path lines in garden -->
+      <line x1="0" y1="75" x2="200" y2="75" stroke-width=".8" opacity=".3"/>
+      <line x1="100" y1="75" x2="100" y2="100" stroke-width=".8" opacity=".2"/>
+      <!-- main palace -->
+      <rect x="15" y="42" width="170" height="34" rx="1" stroke-width="1.5" fill="#F5E8B0"/>
+      <!-- center pavilion elevated -->
+      <rect x="68" y="32" width="64" height="44" rx="1" stroke-width="1.4" fill="#F0E0A0"/>
+      <!-- baroque roof curves -->
+      <path d="M68 32 Q72 22 80 20 Q100 16 120 20 Q128 22 132 32" stroke-width="1.4" fill="#E8D890"/>
+      <!-- oval windows in roof -->
+      <ellipse cx="90" cy="26" rx="6" ry="4" stroke-width=".9" fill="#C8D0DC" opacity=".6"/>
+      <ellipse cx="110" cy="26" rx="6" ry="4" stroke-width=".9" fill="#C8D0DC" opacity=".6"/>
+      <!-- windows main floor -->
+      <rect x="22" y="52" width="8" height="13" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="34" y="52" width="8" height="13" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="46" y="52" width="8" height="13" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="58" y="52" width="8" height="13" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="134" y="52" width="8" height="13" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="146" y="52" width="8" height="13" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="158" y="52" width="8" height="13" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <rect x="170" y="52" width="8" height="13" rx=".5" stroke-width=".9" fill="#C8D0DC" opacity=".7"/>
+      <!-- center arch entrance -->
+      <path d="M92 76 Q92 64 100 64 Q108 64 108 76" stroke-width="1.1" fill="#C8B888" opacity=".7"/>
+    </g>
+    <text x="100" y="97" text-anchor="middle" font-size="8" fill="#4A6A50" font-family="sans-serif" letter-spacing=".5">Belvedere Garden · Vienna</text>
+  </svg>`,
+
+  // food icon SVGs (small, 36×36)
+  food_bowl: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-width="1.2">
+      <path d="M8 18 Q8 28 18 28 Q28 28 28 18"/>
+      <path d="M6 18 L30 18"/>
+      <path d="M12 12 Q14 8 18 10 Q22 8 24 12" stroke-width="1"/>
+      <line x1="18" y1="28" x2="18" y2="32"/>
+      <line x1="14" y1="32" x2="22" y2="32"/>
+    </g>
+  </svg>`,
+
+  food_cake: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-width="1.2">
+      <rect x="6" y="18" width="24" height="14" rx="1"/>
+      <path d="M6 18 Q10 12 18 14 Q26 12 30 18"/>
+      <line x1="18" y1="14" x2="18" y2="8"/>
+      <path d="M16 8 Q18 5 20 8" stroke-width="1"/>
+      <line x1="12" y1="22" x2="12" y2="28"/>
+      <line x1="18" y1="22" x2="18" y2="28"/>
+      <line x1="24" y1="22" x2="24" y2="28"/>
+    </g>
+  </svg>`,
+
+  food_beer: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-width="1.2">
+      <rect x="8" y="12" width="16" height="22" rx="2"/>
+      <path d="M24 16 L30 16 Q32 16 32 20 L32 24 Q32 28 28 28 L24 28"/>
+      <path d="M8 12 Q8 8 16 8 Q24 8 24 12"/>
+      <line x1="12" y1="18" x2="12" y2="28"/>
+      <line x1="17" y1="18" x2="17" y2="28"/>
+    </g>
+  </svg>`,
+
+  food_strudel: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-width="1.2">
+      <path d="M5 20 Q5 14 18 14 Q31 14 31 20 Q31 26 18 26 Q5 26 5 20Z"/>
+      <path d="M8 17 Q18 15 28 17"/>
+      <path d="M8 20 Q18 18 28 20"/>
+      <path d="M8 23 Q18 21 28 23"/>
+      <path d="M14 14 Q16 10 18 14" stroke-width="1"/>
+    </g>
+  </svg>`,
+
+  food_schnitzel: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-width="1.2">
+      <path d="M5 22 Q5 14 13 12 Q22 10 29 16 Q34 22 28 26 Q20 32 12 28 Q5 26 5 22Z"/>
+      <path d="M8 18 Q12 14 18 13 Q24 13 27 18"/>
+      <circle cx="14" cy="20" r="1.5" fill="#8A7A6A"/>
+      <circle cx="20" cy="18" r="1.5" fill="#8A7A6A"/>
+      <circle cx="24" cy="22" r="1.5" fill="#8A7A6A"/>
+      <circle cx="17" cy="24" r="1.5" fill="#8A7A6A"/>
+    </g>
+  </svg>`,
+
+  food_lango: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+    <g fill="none" stroke="#5A4A3A" stroke-linecap="round" stroke-width="1.2">
+      <ellipse cx="18" cy="20" rx="13" ry="9"/>
+      <path d="M8 18 Q12 14 18 14 Q24 14 28 18"/>
+      <path d="M9 22 Q13 26 18 26 Q23 26 27 22"/>
+      <path d="M11 19 Q14 17 18 17 Q22 17 25 19" stroke-width=".9" opacity=".6"/>
+      <circle cx="18" cy="20" r="2" fill="#D4A870" stroke="none"/>
+    </g>
+  </svg>`,
+};
+
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const DAYS = [
+  { label:"Day 1", date:"4/23 (四)", city:"Budapest", color:"#2A4A7A",
+    hotel:"Rumbastic NEW Apartment（15:00 check-in）",
+    illus:"parliament",
+    note:"100E 機場專用票，不可用一般票。先寄放行李再出發。Retek Bisztro 18:00 已預約，準時到。",
+    sights:[
+      {name:"聖伊什特萬聖殿", sub:"Szent István Bazilika", tags:["歷史","免費外觀"], desc:"匈牙利最重要的天主教堂，1905 年落成。新哥德式外觀宏偉壯觀，廣場是最佳拍照地點，大廳可免費入內。", illus:"parliament", map:"Szent István Bazilika Budapest"},
+      {name:"恐怖之屋", sub:"Terror Háza", tags:["歷史"], desc:"前蓋世太保＋蘇聯秘密警察審訊總部，外牆「TERROR」字樣極具震撼感，是布達佩斯最沉重的歷史景點之一。", map:"Terror Háza Budapest"},
+      {name:"安德拉什大街", sub:"Andrássy Avenue", tags:["UNESCO","必走"], desc:"布達佩斯的香榭麗舍大道，UNESCO 世界遺產。兩旁新文藝復興建築林立，連接英雄廣場。", map:"Andrássy Avenue Budapest"},
+      {name:"國會大廈＋鐵鞋", sub:"夜景推薦", tags:["夜景"], desc:"夜間燈光下的哥德式國會大廈，全歐最美建築之一。河岸的鐵鞋是二戰猶太人遇難紀念碑，肅穆感人。", illus:"parliament", map:"Hungarian Parliament Building"},
+    ],
+    foods:[
+      {name:"午餐｜Mama Goulash", time:"13:00", note:"11:00–23:00", icon:"food_bowl", menu:[{zh:"燉牛肉湯",en:"Goulash soup",l:"Gulyásleves"},{zh:"蒜味麵包",en:"Garlic bread",l:"Fokhagymás kenyér"},{zh:"雞肉紅椒燉肉",en:"Paprika chicken",l:"Paprikás csirke"}], map:"Mama Goulash Budapest"},
+      {name:"晚餐（已預約）｜Retek Bisztro ☆", time:"18:00", note:"已預約，準時到", icon:"food_bowl", menu:[{zh:"蔬菜燉菜",en:"Vegetable stew",l:"Lecsó"},{zh:"烤鴨腿",en:"Roasted duck leg",l:"Kacsacomb"},{zh:"酸高麗菜捲",en:"Stuffed sour cabbage",l:"Töltött káposzta"}], map:"Retek Bisztro Budapest"},
+    ]
+  },
+  { label:"Day 2", date:"4/24 (五)", city:"Budapest", color:"#2A4A7A",
+    hotel:"Rumbastic NEW Apartment",
+    illus:"fishermans",
+    note:"漁人堡免費區 09:00 前到。托特步道四月底晚櫻盛開。Menza 晚餐已預約。",
+    sights:[
+      {name:"鏈橋", sub:"Chain Bridge", tags:["清晨推薦"], desc:"布達佩斯最具代表性的鑄鐵橋，清晨幾乎無人，拍照最佳時機。連接布達與佩斯兩區的最美地標。", illus:"chainbridge", map:"Chain Bridge Budapest"},
+      {name:"漁人堡", sub:"Fisherman's Bastion", tags:["免費（9:00前）","日出推薦"], desc:"新哥德式要塞，7座白色塔樓代表馬扎爾7個部落。俯瞰多瑙河與佩斯全景的最美制高點。", illus:"fishermans", map:"Fisherman's Bastion Budapest"},
+      {name:"馬加什教堂", sub:"Matthias Church", tags:["歷史 700年"], desc:"700年歷史的哈布斯堡加冕教堂，屋頂馬賽克磁磚配色極具特色，是布達城堡山上的絕對地標。", illus:"matthias", map:"Matthias Church Budapest"},
+      {name:"托特步道（晚櫻）", sub:"Tóth Árpád promenade", tags:["賞晚櫻","散步"], desc:"城堡山旁的散步步道，四月底晚櫻盛開，配上多瑙河背景，構圖絕美。", map:"Tóth Árpád promenade Budapest"},
+      {name:"瑪格麗特島", sub:"Margaret Island · Rose Garden", tags:["免費","玫瑰花園"], desc:"多瑙河中的城市綠洲，筆記特別標注 Rose Garden，四月底玫瑰盛開，散步野餐最舒服。", map:"Margaret Island Budapest"},
+    ],
+    foods:[
+      {name:"點心｜Buda Rétesvár — Apple Pie!! ⭐", time:"10:00", note:"筆記特別標注必點！", icon:"food_strudel", menu:[{zh:"蘋果捲 ⭐",en:"Apple strudel (Apple Pie!!)",l:"Almás rétes"},{zh:"櫻桃捲",en:"Cherry strudel",l:"Meggyes rétes"}], map:"Buda Rétesvár"},
+      {name:"午餐｜Lehel Market · Lángos centRum", time:"12:00", note:"15:00前到", icon:"food_lango", menu:[{zh:"酸奶油起司炸餅",en:"Lángos w/ sour cream & cheese",l:"Sajtos-tejfölös lángos"}], map:"Lehel Market Budapest"},
+      {name:"晚餐（已預約）｜Menza ☆", time:"19:00", note:"已預約", icon:"food_bowl", menu:[{zh:"鴨胸燉飯",en:"Duck breast risotto",l:"Kacsamell rizottó"},{zh:"香煎鴨肝",en:"Seared duck liver",l:"Serpenyős kacsamáj"}], map:"Menza Budapest"},
+    ]
+  },
+  { label:"Day 3", date:"4/25 (六)", city:"Budapest", color:"#2A4A7A",
+    hotel:"Rumbastic NEW Apartment",
+    illus:"gellerhill",
+    note:"今日超市採購日！鵝肝醬必買：Rex ciborum Libamájpástétom。蓋勒特山夕陽是本次行程頂級景色。Menza 19:00 已預約。",
+    sights:[
+      {name:"匈牙利國家博物館", sub:"外觀/庭院", tags:["新古典主義"], desc:"新古典主義建築，免費欣賞庭院即值得。布達佩斯最具代表性的文化地標之一。", map:"Hungarian National Museum"},
+      {name:"中央市場採買", sub:"Great Market Hall · 必買清單", tags:["必買伴手禮"], desc:"布達佩斯最大傳統市場，一樓生鮮，二樓紀念品。鵝肝醬、紅椒粉、刺繡、Stühmer 巧克力在這買最道地。", map:"Great Market Hall Budapest"},
+      {name:"自由橋", sub:"Ponte della Libertà", tags:["散步","筆記標注"], desc:"鑄鐵橋樑，手繪筆記特別標注。步行走過橋，俯瞰多瑙河南側景色。", map:"Liberty Bridge Budapest"},
+      {name:"蓋勒特山城堡堡壘", sub:"Citadel · 夕陽 ⭐", tags:["本次TOP景點","夕陽強烈推薦"], desc:"海拔235m，俯瞰全布達佩斯的最佳制高點。夕陽時刻整個城市變金色，是本次行程頂級景色！", illus:"gellerhill", map:"Gellért Hill Budapest"},
+      {name:"猶太區散步＋超市採購", sub:"伴手禮採買", tags:["採購"], desc:"探索猶太文化區獨特氛圍，順道在超市採買 Stühmer 巧克力等伴手禮。", map:"Jewish Quarter Budapest"},
+    ],
+    foods:[
+      {name:"點心｜Molnár's Kürtőskalács", time:"10:30", note:"", icon:"food_cake", menu:[{zh:"肉桂煙囪捲",en:"Cinnamon chimney cake",l:"Fahéjas kürtőskalács"}], map:"Molnár's Kürtőskalács Budapest"},
+      {name:"晚餐（已預約）｜Menza ☆", time:"19:00", note:"已預約", icon:"food_bowl", menu:[{zh:"鴨胸燉飯",en:"Duck breast risotto",l:"Kacsamell rizottó"},{zh:"香煎鴨肝",en:"Seared duck liver",l:"Serpenyős kacsamáj"}], map:"Menza Budapest"},
+    ]
+  },
+  { label:"Day 4", date:"4/26 (日)", city:"Budapest", color:"#2A4A7A",
+    hotel:"Baross Hotel（15:00 check-in，含早餐）",
+    illus:"heroessquare",
+    note:"先換飯店寄放行李。Kolodko 加菲貓是手繪特別畫出來的！Paprika 16:30 就到排隊，否則等待很久。",
+    sights:[
+      {name:"加菲貓雕像 Kolodko 🐱", sub:"miniszobor · 隱藏版", tags:["可愛","手繪特別標注"], desc:"布達佩斯街頭隱藏版迷你雕塑群，加菲貓是最知名的一個。手繪筆記特別把加菲貓畫出來！尋找感十足。", map:"Kolodko Mini Szobrok Budapest"},
+      {name:"英雄廣場", sub:"Heroes' Square", tags:["UNESCO","必訪"], desc:"千年紀念碑建於1896年，兩側半圓形柱廊站列14位匈牙利國王雕像。UNESCO 世界遺產，氣勢磅礴。", illus:"heroessquare", map:"Heroes Square Budapest"},
+      {name:"城市公園＋沃伊達奇城堡", sub:"Városliget + Vajdahunyad", tags:["免費散步"], desc:"英雄廣場旁的大型公園，內有夢幻城堡（集合匈牙利各地建築風格縮小版）和音樂之家。", map:"Vajdahunyad Castle Budapest"},
+      {name:"匈牙利音樂之家", sub:"House of Music · 隈研吾設計", tags:["建築藝術"], desc:"日本建築師隈研吾設計，建築本身就是藝術品，外觀必拍。", map:"House of Music Hungary Budapest"},
+    ],
+    foods:[
+      {name:"早晚餐｜Paprika Vendéglő ⭐（排隊取號！）", time:"16:30", note:"16:30就到現場，否則等很久", icon:"food_bowl", menu:[{zh:"漁夫湯",en:"Fisherman's soup",l:"Halászlé"},{zh:"烤鵝腿",en:"Roasted goose leg",l:"Libacomb"},{zh:"鵝肝",en:"Goose liver",l:"Libamáj"},{zh:"蔬菜燉皮",en:"Vegetable stew",l:"Lecsó"}], map:"Paprika Vendéglő Budapest"},
+    ]
+  },
+  { label:"Day 5", date:"4/27 (一)", city:"Budapest", color:"#2A4A7A",
+    hotel:"Baross Hotel（含早餐）",
+    illus:"szentendre",
+    note:"H5(HÉV) 超出市界需買延伸票！筆記畫了雨傘提醒，帶傘。回程 SPAR 超市補貨。Rosenstein 建議提前預約。",
+    sights:[
+      {name:"聖安德烈小鎮 ⭐", sub:"Szentendre · 強烈推薦", tags:["日歸小鎮","強烈推薦"], desc:"巴洛克風格多瑙河小鎮，石板路、教堂、藝廊、手工藝品店林立。M2 → H5(HÉV) 約 40 分鐘。手繪筆記標注強烈推薦。", illus:"szentendre", map:"Szentendre Hungary"},
+      {name:"布達城堡（夕陽）🎬", sub:"Katy Perry MV 取景地", tags:["網美景點","夕陽推薦"], desc:"Katy Perry《Unconditionally》MV 取景地！手繪標注「可見富士山」（最美視野比喻）。夕陽時刻光線打在城堡正面絕美。", illus:"budacastle", map:"Buda Castle Budapest"},
+    ],
+    foods:[
+      {name:"午餐｜Álomlángos Szentendre", time:"12:00", note:"在地名店", icon:"food_lango", menu:[{zh:"在地炸餅",en:"Local lángos",l:"Lángos"}], map:"Álomlángos Szentendre"},
+      {name:"晚餐｜Rosenstein Vendéglő", time:"19:00", note:"建議提前預約", icon:"food_bowl", menu:[{zh:"曼加利察豬",en:"Mangalica pork",l:"Mangalica (sertés)"},{zh:"馬佐球清湯",en:"Consommé with matzo ball",l:"Maceszgombóc leves"}], map:"Rosenstein Vendéglő Budapest"},
+    ]
+  },
+  { label:"Day 6", date:"4/28 (二)", city:"Budapest→Vienna", color:"#2A6B5A",
+    hotel:"myNext Hotel（15:00 check-in，含早餐）",
+    illus:"karlskirche",
+    note:"EC142 提早 40 分鐘到 Keleti 確認月台。黃昏先拍 Karlskirche/Opera，入夜拍 Stephansplatz。",
+    sights:[
+      {name:"Naschmarkt 中央市場", sub:"維也納最大傳統市場", tags:["市集","美食"], desc:"維也納最大也最熱鬧的露天市場，食材、熟食、小吃攤一應俱全，感受維也納日常生活。", map:"Naschmarkt Vienna"},
+      {name:"Karlskirche 卡爾教堂", sub:"黃昏拍照推薦", tags:["巴洛克","黃昏推薦"], desc:"維也納最壯觀的巴洛克建築之一，正面兩根巨大銅柱包覆聖經場景浮雕。黃昏光線打在正面極美。", illus:"karlskirche", map:"Karlskirche Vienna"},
+      {name:"維也納國家歌劇院", sub:"Vienna State Opera", tags:["必訪"], desc:"全球頂級歌劇院之一，即使不買票入場，外觀夜間燈光也非常值得拍照。", map:"Vienna State Opera"},
+      {name:"黃金U路線", sub:"Opera→Kärntner→Stephansdom→Graben→Kohlmarkt", tags:["夜間散步"], desc:"維也納精華商業街道路線，入夜霓虹倒映在石板路上非常迷人。Stephansdom 大教堂是核心地標。", map:"Stephansdom Vienna"},
+    ],
+    foods:[
+      {name:"午餐｜Ferhat Döner（排隊制）", time:"14:00", note:"不需訂位", icon:"food_bowl", menu:[{zh:"招牌烤肉夾餅",en:"Döner kebab",l:"Döner"},{zh:"伊斯肯德烤肉",en:"Iskender",l:"İskender"},{zh:"優格鹹飲",en:"Ayran",l:"Ayran"}], map:"Ferhat Döner Vienna"},
+      {name:"下午茶｜Vollpension", time:"15:30", note:"Schleifmühlgasse", icon:"food_cake", menu:[{zh:"布赫特爾甜麵包",en:"Buchteln w/ vanilla sauce",l:"Buchteln"},{zh:"蘋果捲",en:"Apple strudel",l:"Apfelstrudel"},{zh:"林茲塔",en:"Linzer torte",l:"Linzer Torte"}], map:"Vollpension Vienna"},
+      {name:"晚餐｜Brioche und Brösel", time:"20:00", note:"", icon:"food_schnitzel", menu:[{zh:"維也納炸牛排漢堡",en:"Wiener Schnitzel Burger",l:"Wiener Schnitzel Burger"},{zh:"松露洋芋片",en:"Truffle chips",l:"Trüffel-Chips"}], map:"Brioche und Brösel Vienna"},
+    ]
+  },
+  { label:"Day 7", date:"4/29 (三)", city:"Vienna", color:"#2A6B5A",
+    hotel:"myNext Hotel（含早餐）",
+    illus:"schonbrunn",
+    note:"Schönbrunn 爬上 Gloriette 前山坡拍全景。Parliament 剛修復完成必拍。傍晚拍 Rathaus/Parliament。Votivkirche 天黑後去！",
+    sights:[
+      {name:"美泉宮花園", sub:"Schönbrunn Palace Gardens · 免費", tags:["免費","全景推薦"], desc:"哈布斯堡王朝夏宮，花園完全免費。推薦爬上 Gloriette 凱旋門前山坡，可俯拍宮殿＋維也納全景。", illus:"schonbrunn", map:"Schönbrunn Palace Gardens"},
+      {name:"Neubau 文青區", sub:"第7區 · Spittelberg", tags:["文青","設計"], desc:"維也納最有個性的街區，獨立設計師品牌、咖啡廳、二手書店雲集。MuseumsQuartier 中庭是維也納人的午後客廳。", map:"Neubaugasse Vienna"},
+      {name:"霍夫堡宮", sub:"The Hofburg · 英雄廣場", tags:["必訪","歷史"], desc:"哈布斯堡王朝的冬宮，英雄廣場兩側巨大騎馬雕像氣勢磅礴，人民公園（Volksgarten）就在旁邊。", illus:"hofburg", map:"Hofburg Palace Vienna"},
+      {name:"國會大廈＋市政廳", sub:"傍晚拍照 ⭐", tags:["剛修復完成","傍晚推薦"], desc:"國會剛修復完成，門口雅典娜神像＋希臘神殿風格必拍。Rathaus 市政廳哥德式建築，傍晚光線最好。", map:"Austrian Parliament Building"},
+      {name:"Votivkirche ∞", sub:"Infinity of Light · 天黑後去", tags:["夜間推薦","燈光裝置"], desc:"彩繪玻璃透出神聖光芒，手繪筆記用「∞」符號特別標注！強烈建議天黑後前往，日夜反差極大。", illus:"votivkirche", map:"Votivkirche Vienna"},
+    ],
+    foods:[
+      {name:"午餐｜Schnitzelwirt", time:"12:00", note:"11:00–22:00，份量驚人", icon:"food_schnitzel", menu:[{zh:"維也納炸肉排",en:"Wiener schnitzel",l:"Wiener Schnitzel"},{zh:"藍帶炸排",en:"Cordon bleu",l:"Cordon Bleu"},{zh:"奧地利馬鈴薯沙拉",en:"Austrian potato salad",l:"Erdäpfelsalat"}], map:"Schnitzelwirt Vienna"},
+      {name:"Street Food 三連擊", time:"14:00", note:"Demel→冰淇淋→香腸", icon:"food_cake", menu:[{zh:"皇帝煎餅",en:"Kaiserschmarrn",l:"Kaiserschmarrn (Demel)"},{zh:"冰淇淋",en:"Ice cream",l:"(Eis-Greissler)"},{zh:"起司香腸",en:"Cheese sausage",l:"Käsekrainer (Alles Wurscht)"}], map:"Café Demel Vienna"},
+    ]
+  },
+  { label:"Day 8", date:"4/30 (四)", city:"Vienna", color:"#2A6B5A",
+    hotel:"myNext Hotel（含早餐）",
+    illus:"hundertwasser",
+    note:"Öfferl 麵包帶回台灣。Salm Bräu 下午 3:00 當午晚餐，用餐後整理行李，預留打包時間！",
+    sights:[
+      {name:"百水公寓", sub:"Hundertwasserhaus · 外觀", tags:["必訪","奇幻建築"], desc:"洪德特瓦賽爾設計，沒有直線、色彩極度瘋狂、樹木從牆壁長出——建築史上最「叛逆」的傑作，必訪！", illus:"hundertwasser", map:"Hundertwasserhaus Vienna"},
+      {name:"Stadtpark 城市公園", sub:"金色施特勞斯像", tags:["玫瑰花園"], desc:"金色的小約翰·施特勞斯雕像是維也納最經典的拍照地點，玫瑰花壇四月底盛開。", map:"Stadtpark Vienna"},
+      {name:"Belvedere 花園", sub:"免費 · 幾何花壇", tags:["免費","幾何美"],  desc:"17世紀巴洛克宮殿花園，完全免費。幾何對稱的花壇配上宮殿背景，極具構圖美感，春天花開最美。", illus:"belvedere", map:"Belvedere Palace Garden Vienna"},
+      {name:"Wien Hbf 超市最後採買", sub:"最後採購機會", tags:["採購"], desc:"Manner 威化餅、Mozartkugel、奧地利白葡萄酒，在 Wien Hbf 或 Wien Mitte 超市一次買齊。", map:"Wien Hauptbahnhof"},
+    ],
+    foods:[
+      {name:"採購｜Öfferl 麵包", time:"10:00", note:"Landstraßer Hauptstraße 19", icon:"food_strudel", menu:[], map:"Öfferl Vienna Landstraße"},
+      {name:"告別晚餐｜Salm Bräu 🍺", time:"15:00", note:"下午3:00去最好，避開晚餐人潮", icon:"food_beer", menu:[{zh:"烤豬腳",en:"Pork knuckle",l:"Stelze"},{zh:"豬肋排",en:"Spare ribs",l:"Spareribs"},{zh:"維也納炸肉排",en:"Wiener schnitzel",l:"Wiener Schnitzel"},{zh:"自家馬爾岑啤酒",en:"House-brewed Märzen",l:"Hausbier (Märzen)"}], map:"Salm Bräu Vienna"},
+    ]
+  },
+  { label:"Day 9", date:"5/1 (五)", city:"✈ 回台", color:"#888",
+    hotel:"——",
+    illus:"chainbridge",
+    note:"11:25 起飛，建議 09:30 前到 VIE。首選 IC 541 · 08:13 · Platform 9C-E，建議 07:45 到車站。",
+    sights:[],
+    foods:[
+      {name:"早餐（飯店含早）", time:"08:00", note:"最後一頓歐式早餐", icon:"food_cake", menu:[], map:""},
+    ]
+  },
+];
+
+const OV_THUMBS = [
+  "parliament","fishermans","gellerhill","heroessquare","budacastle",
+  "karlskirche","schonbrunn","hundertwasser","chainbridge"
+];
+const OV_TEXTS = [
+  "聖伊什特萬 → 恐怖之屋 → 安德拉什大街 → 國會夜景",
+  "漁人堡 → 馬加什教堂 → 托特步道賞櫻 → 瑪格麗特島",
+  "中央市場採買 → 自由橋 → Gozsdu Market → 蓋勒特山夕陽",
+  "加菲貓雕像 🐱 → 英雄廣場 → 城市公園 → Paprika 16:30",
+  "聖安德烈小鎮 → 布達城堡夕陽（Katy Perry MV）",
+  "抵達維也納 → Naschmarkt → Vollpension → 卡爾教堂 → 黃金U",
+  "美泉宮花園 → Neubau → 霍夫堡 → 國會 → Votivkirche ∞",
+  "百水公寓 → Stadtpark → Belvedere 花園 → Salm Bräu 告別",
+  "✈ IC 541 08:13 Wien Hbf → 機場 → 11:25 CI164 飛返台北",
+];
+const TRANS = [
+  "100E Airport Express · Retek 18:00 預約",
+  "Walk + M1/M3/Tram · Menza 已預約",
+  "Walk + Tram · Menza 19:00 已預約",
+  "M1 + Walk · Paprika 16:30排隊！",
+  "M2 + H5(HÉV) + Bus 16 · Rosenstein 晚餐",
+  "EC142→U-Bahn+Walk · 黃昏拍Karlskirche",
+  "U4 + Walk · 天黑後拍Votivkirche ∞",
+  "Tram + Walk · Wien Hbf最後採買",
+  "✦ IC 541首選 · Platform 9C-E · 07:45到站",
+];
+
+const SHOP = {
+  Budapest:[
+    {n:"Stühmer 巧克力",note:"百年品牌，超市/紀念品店"},
+    {n:"鵝肝醬 Rex ciborum Libamájpástétom",note:"中央市場一樓必買，冷藏"},
+    {n:"匈牙利紅椒粉 Paprika（辣/甜）",note:"中央市場一樓"},
+    {n:"Tokaj 托卡伊紅酒",note:"中央市場或超市"},
+    {n:"匈牙利刺繡紀念品",note:"中央市場二樓"},
+    {n:"Unicum 草藥苦酒",note:"超市或紀念品店"},
+    {n:"SPAR 超市補貨（Day5 回程）",note:"聖安德烈回程時順買"},
+  ],
+  Vienna:[
+    {n:"Manner 威化餅（粉紅包裝）",note:"超市/機場均有"},
+    {n:"Mozartkugel 莫扎特巧克力球",note:"Reber 品牌最好"},
+    {n:"Zotter 手工巧克力",note:"超市或專門店"},
+    {n:"奧地利南瓜籽油 Kürbiskernöl",note:"超市，帶回料理用"},
+    {n:"Öfferl 麵包（4/30 當天帶走）",note:"Landstraßer Hauptstraße 19"},
+    {n:"奧地利白葡萄酒 Grüner Veltliner",note:"Wien Hbf 超市"},
+    {n:"Demel 糕點禮盒",note:"在 Demel 店面購買"},
+  ]
+};
+
+let expenses=[], shopChecked={}, customShop=[];
+
+// ── BUILD OVERVIEW DAYS ──
+(function(){
+  const c = document.getElementById('overviewDays');
+  DAYS.forEach((d,i)=>{
+    let html = '';
+    if(i===5){
+      html += `<div class="ec-box">🚂 EC142 · 10:40 Keleti 出發 → 13:20 Wien Hbf 抵達</div>`;
+    }
+    html += `<div class="day-ov" onclick="goToDay(${i})">
+      <div class="day-ov-thumb">${ILLUS[OV_THUMBS[i]]||''}</div>
+      <div class="day-ov-body">
+        <div class="day-ov-label" style="color:${d.color}">${d.label} · ${d.date}</div>
+        <div class="day-ov-text">${OV_TEXTS[i]}</div>
+        <div style="font-size:10px;color:var(--ink-faint);margin-top:2px">${TRANS[i]}</div>
+      </div>
+      <div class="day-ov-arr">›</div>
+    </div>`;
+    c.insertAdjacentHTML('beforeend', html);
+  });
+})();
+
+// ── SHOW PAGE ──
+function showPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='daily') initDaily();
+  if(id==='budget') renderBudget();
+  if(id==='shop') renderShop();
+}
+
+// ── DAILY ──
+function initDaily(){
+  const sel=document.getElementById('daySelector');
+  if(sel.children.length>0) return;
+  DAYS.forEach((d,i)=>{
+    const b=document.createElement('button');
+    b.className='dbtn'+(i===0?' active':'');
+    b.innerHTML=`<span class="dd">${d.date.split(' ')[0]}</span><span class="dc">${d.city.substring(0,5)}</span>`;
+    b.onclick=()=>selDay(i);
+    sel.appendChild(b);
+  });
+  renderDay(0);
+}
+
+function selDay(i){
+  document.querySelectorAll('.dbtn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  renderDay(i);
+}
+
+function renderDay(i){
+  const d = DAYS[i];
+  let h = `<div style="margin-bottom:12px">
+    <div style="font-family:'Lora',serif;font-size:17px;color:${d.color}">${d.label} · ${d.date}</div>`;
+  if(d.hotel&&d.hotel!=='——') h+=`<div style="font-size:11px;color:var(--ink-faint);margin-top:2px">🏨 ${d.hotel}</div>`;
+  h+=`</div>`;
+
+  if(d.note) h+=`<div class="notebox"><strong>今日注意事項</strong>${d.note}</div>`;
+
+  // Day 9 special transport
+  if(i===8){
+    h+=`<div class="sec-label">交通</div>
+    <div class="tb" style="margin-bottom:12px">
+      <div style="font-size:10px;letter-spacing:1px;color:var(--blue);margin-bottom:6px">✦ 首選班次（已確認）</div>
+      <div class="tb-primary"><span class="tb-badge">IC 541</span><span class="tb-time">08:13 → 08:27</span><span class="tb-price">14 min · €15.60</span></div>
+      <div class="tb-detail">Wien Hbf · Platform 9C-E → Vienna Airport<br>建議 07:45 到車站，提早上月台候車</div>
+      <div class="tb-alt">
+        <div class="tb-alt-row"><span class="tb-alt-label">替代 A</span><span>S2+S7 · 08:15→08:41 · 26min · €9.90（Wien Rennweg 換車）</span></div>
+        <div class="tb-alt-row"><span class="tb-alt-label">替代 B</span><span>RJ 655 · 08:42→08:57 · 15min · €15.60 · Platform 10A-B</span></div>
+      </div>
+    </div>`;
+  }
+
+  // Sights
+  if(d.sights.length>0){
+    h+=`<div class="sec-label">景點</div>`;
+    d.sights.forEach(s=>{
+      const illusKey = s.illus||null;
+      const illusSvg = illusKey ? ILLUS[illusKey] : null;
+      h+=`<div class="card sight-card" onclick="window.open('https://www.google.com/maps/search/${encodeURIComponent(s.map||s.name)}','_blank')">`;
+      if(illusSvg){
+        h+=`<div style="width:100%;height:120px;overflow:hidden">${illusSvg}</div>`;
+      }
+      h+=`<div class="sight-body">
+        <div class="sight-name">${s.name}</div>
+        <div style="font-size:11px;color:var(--ink-faint);margin-bottom:5px">${s.sub}</div>
+        <div class="sight-tags">`;
+      (s.tags||[]).forEach(t=>{
+        const cls = t.includes('免費')||t.includes('free') ? 'tag-f' : t.includes('UNESCO')||t.includes('必') ? 'tag-h' : 'tag-s';
+        h+=`<span class="tag ${cls}">${t}</span>`;
+      });
+      h+=`</div><div class="sight-desc">${s.desc}</div>`;
+      if(s.map) h+=`<a class="map-lnk" href="https://www.google.com/maps/search/${encodeURIComponent(s.map)}" target="_blank">📍 Google Maps ↗</a>`;
+      h+=`</div></div>`;
+    });
+  }
+
+  // Foods
+  if(d.foods.length>0){
+    h+=`<div class="sec-label" style="margin-top:14px">餐廳</div>`;
+    d.foods.forEach(f=>{
+      const iconSvg = ILLUS[f.icon]||'';
+      h+=`<div class="card food-card">
+        <div class="food-header">
+          ${iconSvg}
+          <div>
+            <div class="food-name">${f.name}</div>
+            <div class="food-note">${f.time}${f.note?' · '+f.note:''}</div>
+          </div>
+        </div>`;
+      if(f.menu.length>0){
+        f.menu.forEach(m=>{
+          h+=`<div class="menu-item">
+            <div class="menu-zh">${m.zh}</div>
+            <div class="menu-langs">${m.en} · ${m.l}</div>
+          </div>`;
+        });
+      }
+      if(f.map) h+=`<a class="map-lnk" href="https://www.google.com/maps/search/${encodeURIComponent(f.map)}" target="_blank">📍 Google Maps ↗</a>`;
+      h+=`</div>`;
+    });
+  }
+
+  document.getElementById('dailyContent').innerHTML=h;
+}
+
+function goToDay(idx){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-daily').classList.add('active');
+  document.querySelectorAll('.ntab')[1].classList.add('active');
+  setTimeout(()=>{initDaily();selDay(idx);},50);
+}
+
+// ── WEATHER ──
+async function fetchW(city){
+  const cfg=city==='bp'?{lat:47.4979,lon:19.0402}:{lat:48.2082,lon:16.3738};
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&current=temperature_2m,apparent_temperature,precipitation_probability&daily=sunrise,sunset&timezone=auto`);
+    const d=await r.json();
+    if(d.current){
+      document.getElementById(city+'-temp').textContent=Math.round(d.current.temperature_2m)+'°C';
+      document.getElementById(city+'-rain').textContent=(d.current.precipitation_probability||0)+'%';
+      document.getElementById(city+'-feel').textContent=Math.round(d.current.apparent_temperature)+'°C';
+    }
+    if(d.daily){
+      document.getElementById(city+'-sunrise').textContent=d.daily.sunrise[0]?.split('T')[1]||'—';
+      document.getElementById(city+'-sunset').textContent=d.daily.sunset[0]?.split('T')[1]||'—';
+    }
+  }catch(e){document.getElementById(city+'-temp').textContent='請稍後再試';}
+}
+function fetchAllW(){fetchW('bp');fetchW('vi');}
+
+// ── BUDGET ──
+function toEur(e){return e.cur==='HUF'?e.a/400:e.cur==='TWD'?e.a/35:e.a;}
+function addExp(){
+  const n=document.getElementById('expName').value.trim();
+  const a=parseFloat(document.getElementById('expAmt').value);
+  if(!n||!a) return;
+  expenses.push({n,a,cat:document.getElementById('expCat').value,city:document.getElementById('expCity').value,cur:document.getElementById('expCur').value,id:Date.now()});
+  document.getElementById('expName').value='';
+  document.getElementById('expAmt').value='';
+  renderBudget();
+}
+function delExp(id){expenses=expenses.filter(e=>e.id!==id);renderBudget();}
+function renderBudget(){
+  const tot=expenses.reduce((s,e)=>s+toEur(e),0);
+  document.getElementById('totalAmt').textContent=tot.toFixed(2);
+  const el=document.getElementById('expList');
+  el.innerHTML=expenses.length===0
+    ?`<div style="text-align:center;font-size:12px;color:var(--ink-faint);padding:18px;letter-spacing:.5px">出發後開始記錄</div>`
+    :expenses.map(e=>`<div class="exp-item">
+        <div style="flex:1"><div class="exp-name">${e.n}</div><div class="exp-meta">${e.cat} · ${e.city}</div></div>
+        <div class="exp-amt">${e.cur==='EUR'?'€':e.cur==='HUF'?'Ft':'NT$'}${e.a}</div>
+        <button class="exp-del" onclick="delExp(${e.id})">×</button>
+      </div>`).join('');
+  const cats=['餐飲','景點','交通','購物','住宿','其他'];
+  const ct={};cats.forEach(c=>{ct[c]=expenses.filter(e=>e.cat===c).reduce((s,e)=>s+toEur(e),0);});
+  const mx=Math.max(...Object.values(ct),1);
+  const bk=document.getElementById('catBreak');
+  bk.innerHTML=tot>0
+    ?`<div style="font-size:12px;color:var(--ink);margin:12px 0 7px;font-weight:500">分類明細</div>`
+      +cats.filter(c=>ct[c]>0).map(c=>`<div class="cat-bar">
+        <div class="cat-row"><span>${c}</span><span>€${ct[c].toFixed(2)}</span></div>
+        <div class="cat-track"><div class="cat-fill" style="width:${(ct[c]/mx*100).toFixed(0)}%"></div></div>
+      </div>`).join('')
+    :'';
+}
+
+// ── SHOP ──
+function renderShop(){
+  let h='';
+  ['Budapest','Vienna'].forEach(city=>{
+    h+=`<div class="shop-sec"><div class="shop-h">${city==='Budapest'?'🇭🇺':'🇦🇹'} ${city}</div>`;
+    const items=[...(SHOP[city]||[]),...customShop.filter(i=>i.city===city||i.city==='兩城')];
+    items.forEach((item,idx)=>{
+      const key=city+'-'+idx, chk=shopChecked[key];
+      h+=`<div class="shop-item">
+        <div class="schk${chk?' on':''}" onclick="toggleShop('${key}',this)">${chk?'✓':''}</div>
+        <div><div class="slbl${chk?' done':''}">${item.n}</div>${item.note?`<span class="snote">${item.note}</span>`:''}</div>
+      </div>`;
+    });
+    h+=`</div>`;
+  });
+  document.getElementById('shopContent').innerHTML=h;
+}
+function toggleShop(key,el){
+  shopChecked[key]=!shopChecked[key];
+  el.classList.toggle('on');
+  el.textContent=shopChecked[key]?'✓':'';
+  el.nextElementSibling.querySelector('.slbl').classList.toggle('done');
+}
+function addShop(){
+  const v=document.getElementById('newItem').value.trim();
+  const c=document.getElementById('newCity').value;
+  if(!v) return;
+  customShop.push({n:v,city:c,note:'自訂加入'});
+  document.getElementById('newItem').value='';
+  renderShop();
+}
+
+fetchAllW();
+renderBudget();
+</script>
+</body>
+</html>
